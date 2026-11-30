@@ -332,6 +332,7 @@ function diary(){
   const toc=dates.map(d=>{const p=d.split('-'),c=DIARY.filter(x=>x.date===d).length;return `<a href="#diary" data-dy="${esc(d)}" class="${d===sel?'on':''}"><b>${+p[1]}월 ${+p[2]}일 (${wd(d)})</b><span>${c}개</span></a>`}).join('');
   return head+`<div class="rwrap"><nav class="toc">${toc}</nav><div>${items.map(d=>{const p=String(d.date||'').split('-');return `<article class="entry" style="border-top:0;border-bottom:1px solid var(--line);padding-top:0;padding-bottom:30px;margin-bottom:30px"><div class="d">${esc(p[1]||'')}.${esc(p[2]||'')}<small>${esc(p[0]||'')}</small></div><div><h2>${esc(d.title)}</h2><div class="body">${esc(d.body)}</div>${(d.images||[]).map(x=>`<img src="${esc(x)}" alt="" loading="lazy">`).join('')}</div></article>`}).join('')}</div></div>`;
 }
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
 function acard(a){
   const [c1,c2]=ACOL[a.category]||ACOL['기타'],url=okUrl(a.url)?a.url:'';
   const inner=`<div class="acover" style="background:linear-gradient(135deg,${c1},${c2})"><span class="cat">${esc(a.category||'기타')}</span><div class="av">${esc(String(a.name||'?').trim().charAt(0))}</div></div>
