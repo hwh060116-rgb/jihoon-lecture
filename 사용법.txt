@@ -1,0 +1,20 @@
+[지훈의 편입 강의실 — 사용법]
+
+1) 사이트 올리기 (무료, 5분)
+ - https://app.netlify.com/drop 접속 (회원가입 필요)
+ - 압축 푼 site 폴더를 통째로 끌어다 놓기
+ - 주소(xxx.netlify.app)가 바로 생김. 사이트 이름은 설정에서 변경 가능
+
+2) 강의 추가
+ - 유튜브에 영상 업로드 (공개 또는 일부 공개)
+ - data.js 열어서 LECTURES 안에 { ... }, 블록 하나 복사해서 붙여넣고
+   제목, 과목, 날짜, 유튜브 주소, 설명 수정
+ - 자료: PDF를 files 폴더에 넣고 files 항목에 이름과 경로 적기
+   예) { name: "MGF 정리.pdf", path: "files/mgf.pdf" }
+   ※ 파일 이름은 영어로 하는 게 안전 (mgf.pdf, lec01.pdf 등)
+
+3) 일기 추가
+ - data.js의 DIARY에 블록 추가. 사진은 images 폴더에 넣고 경로 적기
+
+4) 수정 후 다시 반영
+ - Netlify 사이트 관리 화면 > Deploys 에 폴더를 다시 끌어다 놓기

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지훈의 편입 강의실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#0a0a0a;--mute:#6b6b6b;--line:#e8e8e8;--soft:#f5f5f5;--dark:#0a0a0a;--sans:"Geist","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+h1,h2,h3{font-family:var(--sans);margin:0;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nav{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid #1f1f1f}
+.nav .in{max-width:1240px;margin:auto;padding:0 max(5vw,16px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:6px;background:#fff;display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px 5px 6px 8px;background:#0a0a0a;clip-path:polygon(0 0,100% 50%,0 100%)}
+.tabs{display:flex;gap:4px;background:#161616;border:1px solid #262626;border-radius:99px;padding:4px;overflow-x:auto}
+.tab{border-radius:99px;padding:6px 14px;min-height:36px;color:#a3a3a3;font-weight:500;font-size:14px;display:flex;gap:6px;align-items:center;text-decoration:none;white-space:nowrap}
+.tab:hover{color:#fff}
+.tab span{font-size:12px;color:#737373}
+.tab.on{background:#fff;color:#0a0a0a}
+.tab.on span{color:#737373}
+.hero{background:var(--dark);color:#fff;padding:clamp(48px,8vw,96px) max(5vw,16px) clamp(40px,6vw,72px);background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:24px 24px}
+.hero .in{max-width:1240px;margin:auto}
+.hero small{display:inline-block;font-size:13px;color:#a3a3a3;border:1px solid #2a2a2a;border-radius:99px;padding:4px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:600;max-width:16ch}
+.hero p{margin:16px 0 0;color:#a3a3a3;font-size:17px;max-width:52ch}
+main{max-width:1240px;margin:auto;padding:clamp(28px,4vw,48px) max(5vw,16px) 80px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.screen{aspect-ratio:16/9;background:#0a0a0a;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px -24px #0000004d}
+.screen iframe,.screen svg{width:100%;height:100%;border:0;display:block}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 8px;font-size:14px;color:var(--mute)}
+.chip{background:var(--soft);color:var(--ink);font-weight:500;border-radius:99px;padding:4px 12px;font-size:13px;border:1px solid var(--line)}
+.title{font-size:clamp(26px,3vw,34px);font-weight:600}
+.desc{white-space:pre-wrap;margin:12px 0 0;color:#404040}
+.files{margin-top:36px;border:1px solid var(--line);border-radius:16px;padding:8px 20px 4px}
+.files h3{font-size:15px;font-weight:600;padding:12px 0;border-bottom:1px solid var(--line)}
+.list h3{font-size:15px;font-weight:600}
+.frow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0}
+.ftype{font-size:11px;font-weight:600;background:var(--ink);color:#fff;border-radius:8px;text-align:center;padding:9px 0;letter-spacing:.02em}
+.fname{font-weight:500;overflow-wrap:anywhere}
+.btn{border:1px solid var(--ink);background:var(--ink);border-radius:99px;min-height:38px;padding:6px 16px;font-size:14px;font-weight:500;text-decoration:none;color:#fff;display:inline-flex;align-items:center}
+.btn:hover{background:#262626}
+.empty{color:var(--mute);padding:14px 0}
+.list{position:sticky;top:88px;border:1px solid var(--line);border-radius:16px;padding:18px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.filters .chip{min-height:32px;color:var(--mute);background:var(--bg)}
+.filters .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.items{display:flex;flex-direction:column;gap:2px;max-height:62vh;overflow:auto}
+.item{text-align:start;border:0;background:none;border-radius:10px;padding:12px}
+.item:hover{background:var(--soft)}
+.item.on{background:var(--ink);color:#fff}
+.item.on small{color:#a3a3a3}
+.item b{display:block;font-weight:600;line-height:1.35}
+.item small{color:var(--mute);font-size:13px}
+.diary{max-width:760px}
+.entry{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+.entry .d{font-weight:600;font-size:22px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.entry .d small{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-top:4px;letter-spacing:0}
+.entry h2{font-size:22px;font-weight:600;margin-bottom:8px}
+.entry .body{white-space:pre-wrap;color:#404040}
+.entry img{max-width:100%;border-radius:12px;margin-top:14px;display:block;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:28px max(5vw,16px);text-align:center}
+.hidden{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.list{position:static}.items{max-height:none}}
+@media(max-width:600px){.nav .in{height:auto;padding-block:10px;flex-direction:column;align-items:stretch}.tabs{justify-content:space-between}.entry{grid-template-columns:minmax(0,1fr);gap:6px}.frow{grid-template-columns:40px minmax(0,1fr)}.frow .btn{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <div class="logo"><i></i><span id="siteTitle">지훈의 편입 강의실</span></div>
+  <nav class="tabs">
+    <a class="tab" href="#concept" data-cat="concept">개념 <span id="n-concept">0</span></a>
+    <a class="tab" href="#strategy" data-cat="strategy">시험 공략법 <span id="n-strategy">0</span></a>
+    <a class="tab" href="#diary" data-cat="diary">오늘의 일기 <span id="n-diary">0</span></a>
+  </nav>
+</div></header>
+<section class="hero"><div class="in">
+  <small>연세대 경제 · 통계 편입</small>
+  <h1 id="heroTitle"></h1>
+  <p id="tagline"></p>
+</div></section>
+<main>
+  <section id="videoView" class="grid">
+    <div id="player"></div>
+    <aside class="list">
+      <h3 id="listTitle">강의 목록</h3>
+      <div class="filters" id="filters"></div>
+      <div class="items" id="items"></div>
+    </aside>
+  </section>
+  <section id="diaryView" class="diary hidden"><div id="entries"></div></section>
+</main>
+<footer id="foot"></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const SITE=window.SITE||{},LECS=(window.LECTURES||[]).map((l,i)=>({...l,i})),DIARY=window.DIARY||[];
+const CATS={concept:'개념',strategy:'시험 공략법',diary:'오늘의 일기'};
+const SUBJ=['경제수학','수리통계','미시경제','거시경제','기타'];
+let cat='concept',filt='전체';const sel={concept:null,strategy:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=s=>String(s||'').replaceAll('-','.');
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:''};
+const ftype=p=>{const e=String(p).split('.').pop().toLowerCase();return e==='pdf'?'PDF':['png','jpg','jpeg','gif','webp'].includes(e)?'IMG':['ppt','pptx'].includes(e)?'PPT':['hwp','hwpx'].includes(e)?'HWP':['doc','docx'].includes(e)?'DOC':'FILE'};
+const board=`<svg viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="#0a0a0a"/><g stroke="#ffffff14">${Array.from({length:15},(_,i)=>`<line x1="${i*46}" y1="0" x2="${i*46}" y2="360"/>`).join('')}${Array.from({length:8},(_,i)=>`<line x1="0" y1="${i*46}" x2="640" y2="${i*46}"/>`).join('')}</g><path d="M90 70V300H560" fill="none" stroke="#525252" stroke-width="3"/><path d="M130 90C230 170 330 230 520 280" fill="none" stroke="#a3a3a3" stroke-width="5" stroke-linecap="round"/><path d="M130 280C260 240 380 160 520 80" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><text x="530" y="285" fill="#a3a3a3" font-size="22" font-family="sans-serif">D</text><text x="528" y="80" fill="#ffffff" font-size="22" font-family="sans-serif">S</text><circle cx="320" cy="180" r="44" fill="#fff" opacity=".95"/><path d="M308 158L344 180 308 202Z" fill="#0a0a0a"/></svg>`;
+
+function renderVideo(){
+  const all=LECS.filter(l=>l.cat===cat).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const list=all.filter(l=>filt==='전체'||l.subject===filt);
+  const cur=all.find(l=>l.i===sel[cat])||list[0]||null;
+  $('#listTitle').textContent=`${CATS[cat]} 강의 ${all.length}개`;
+  $('#filters').innerHTML=['전체',...SUBJ].map(s=>`<button class="chip ${s===filt?'on':''}" data-s="${s}">${s}</button>`).join('');
+  $('#items').innerHTML=list.length?list.map(l=>`<button class="item ${cur&&l.i===cur.i?'on':''}" data-i="${l.i}"><b>${esc(l.title)}</b><small>${esc(l.subject||'')} · ${esc(ymd(l.date))}${l.files?.length?` · 자료 ${l.files.length}`:''}</small></button>`).join(''):`<p class="empty">아직 강의가 없어요.</p>`;
+  if(!cur){$('#player').innerHTML=`<div class="screen">${board}</div><h2 class="title" style="margin-top:18px">곧 강의가 올라올 예정이에요</h2>`;return}
+  sel[cat]=cur.i;
+  const id=ytId(cur.youtube);
+  const media=id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(cur.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:board;
+  const files=cur.files||[];
+  $('#player').innerHTML=`<div class="screen">${media}</div>
+  <div class="meta"><span class="chip">${esc(cur.subject||'기타')}</span><span>${esc(ymd(cur.date))}</span>${id?'':'<span>영상 준비 중</span>'}</div>
+  <h2 class="title">${esc(cur.title)}</h2>${cur.desc?`<p class="desc">${esc(cur.desc)}</p>`:''}
+  <div class="files"><h3>강의 자료 ${files.length}</h3>${files.length?files.map(f=>`<div class="frow"><div class="ftype">${ftype(f.path)}</div><div class="fname">${esc(f.name)}</div><a class="btn" href="${esc(f.path)}" target="_blank" rel="noopener" download>받기</a></div>`).join(''):'<p class="empty">아직 올린 자료가 없어요.</p>'}</div>`;
+}
+function renderDiary(){
+  const list=[...DIARY].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('#entries').innerHTML=list.length?list.map(p=>{const d=String(p.date||'').split('-');return `<article class="entry"><div class="d">${esc(d[1]||'')}.${esc(d[2]||'')}<small>${esc(d[0]||'')}</small></div><div><h2>${esc(p.title)}</h2><div class="body">${esc(p.body)}</div>${(p.images||[]).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div></article>`}).join(''):'<p class="empty">아직 일기가 없어요.</p>';
+}
+function render(){
+  for(const t of document.querySelectorAll('.tab'))t.classList.toggle('on',t.dataset.cat===cat);
+  $('#n-concept').textContent=LECS.filter(l=>l.cat==='concept').length;
+  $('#n-strategy').textContent=LECS.filter(l=>l.cat==='strategy').length;
+  $('#n-diary').textContent=DIARY.length;
+  $('#videoView').classList.toggle('hidden',cat==='diary');
+  $('#diaryView').classList.toggle('hidden',cat!=='diary');
+  cat==='diary'?renderDiary():renderVideo();
+}
+function fromHash(){const h=location.hash.slice(1);cat=CATS[h]?h:'concept';filt='전체';render()}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-s]'),it=e.target.closest('[data-i]');
+  if(s){filt=s.dataset.s;sel[cat]=null;render()}
+  if(it){sel[cat]=+it.dataset.i;render();if(innerWidth<900)$('#player').scrollIntoView({behavior:'smooth'})}
+});
+window.addEventListener('hashchange',fromHash);
+$('#siteTitle').textContent=SITE.title||'편입 강의실';$('#heroTitle').textContent=SITE.headline||'공부한 걸, 강의로.';document.title=SITE.title||document.title;
+$('#tagline').textContent=SITE.tagline||'';
+$('#foot').textContent=`© ${new Date().getFullYear()} ${SITE.title||''}`;
+fromHash();
+}
+</script>
+</body>
+</html>
