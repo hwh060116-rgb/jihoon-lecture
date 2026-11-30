@@ -239,7 +239,8 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
 .st.done b{background:#fff;color:#0b0b0b;border-color:#fff}
 .st.today b{border-color:#3b82f6;color:#fff;background:#3b82f633}
 .st.late b{border-color:#ff4d2e;color:#ff8a73}
-.st:hover b{border-color:#fff}
+.st:not([disabled]):hover b{border-color:#fff}.st[disabled]{cursor:default;opacity:.7}
+.stale{font-size:13px;color:#ff8a73;background:#ff4d2e14;border-radius:8px;padding:8px 10px}
 .lg i.st-done,.lg i.st-today,.lg i.st-late,.lg i.st-soon{width:12px;height:12px;border-radius:50%;border:1.5px solid #333}
 .lg i.st-done{background:#fff;border-color:#fff}.lg i.st-today{border-color:#3b82f6;background:#3b82f633}.lg i.st-late{border-color:#ff4d2e}
 @media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr)}.steps{justify-content:space-between}.st{width:auto;flex:1}.fig{min-height:240px}}
@@ -499,16 +500,26 @@ const diffD=(a,b)=>Math.round((a-b)/864e5);
 const fmtMD=t=>`${t.getMonth()+1}/${t.getDate()}`;
 const W7=['일','월','화','수','목','금','토'];
 function rvRet(t,k){return RV_FLOOR[k]+(1-RV_FLOOR[k])*Math.exp(-t/RV_S[k])}
+const RV_GAP=[1,2,4,7,16];
+const ymdS=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+function rvRec(v,key){const r=v[key];if(Array.isArray(r))return {s:null,d:r.filter(Boolean)};return r&&typeof r==='object'?{s:r.s||null,d:(r.d||[]).filter(Boolean)}:{s:null,d:[]}}
 function rvPlan(){
-  const done=rvStore.get(),T=todayD();
+  const v=rvStore.get(),T=todayD();
   return LECS.filter(l=>dOnly(l.date)).map(l=>{
-    const st=dOnly(l.date),dn=done[l.id||('i'+l.i)]||[];
-    const stages=RV_DAYS.map((d,k)=>{const due=addD(st,d);const ok=!!dn[k];return {k,d,due,ok,state:ok?'done':diffD(due,T)<0?'late':diffD(due,T)===0?'today':'soon'}});
-    const doneN=stages.filter(x=>x.ok).length;
-    const lastT=doneN?dOnly(dn[doneN-1])||stages[doneN-1].due:st;
-    const ret=rvRet(Math.max(0,diffD(T,lastT)),doneN);
+    const key=l.id||('i'+l.i),rec=rvRec(v,key);
+    const st=(rec.s&&dOnly(rec.s))||dOnly(l.date),dn=rec.d.map(dOnly).filter(Boolean),doneN=Math.min(dn.length,RV_DAYS.length);
+    const stages=[];let prev=st;
+    for(let k=0;k<RV_DAYS.length;k++){
+      if(k<doneN){const due=addD(prev,RV_GAP[k]);stages.push({k,d:RV_DAYS[k],due,doneOn:dn[k],ok:true,state:'done'});prev=dn[k];continue}
+      const pd=stages[k-1]?.due,base=k===doneN+1&&pd&&pd<T?T:pd;const due=k===doneN?addD(prev,RV_GAP[k]):addD(base,RV_GAP[k]);
+      const dd=diffD(due,T);stages.push({k,d:RV_DAYS[k],due,ok:false,state:k===doneN?(dd<0?'late':dd===0?'today':'soon'):'soon'});
+    }
+    const lastT=doneN?dn[doneN-1]:st;
+    const since=Math.max(0,diffD(T,lastT)),ret=rvRet(since,doneN);
     const next=stages.find(x=>!x.ok);
-    return {l,key:l.id||('i'+l.i),st,stages,doneN,ret,next,since:Math.max(0,diffD(T,lastT)),age:Math.max(0,diffD(T,st))};
+    const late=next?Math.max(0,diffD(T,next.due)):0;
+    const stale=!!next&&doneN>0&&(late>=Math.max(4,RV_GAP[next.k]*2)||(late>=3&&ret<RV_FLOOR[doneN]+0.08));
+    return {l,key,st,stages,doneN,ret,next,late,stale,reset:!!rec.s,since,age:Math.max(0,diffD(T,st))};
   }).sort((a,b)=>(a.next?+a.next.due:9e15)-(b.next?+b.next.due:9e15));
 }
 function curveSvgHtml(){return `<div class="fig fc"><svg id="fc" role="img" aria-label="망각곡선: 복습하지 않으면 하루 만에 약 35%만 남고, 1·3·7·14·30일에 복습하면 기억이 점점 오래 유지돼요"></svg><div class="tip" id="fcTip"></div></div>`}
@@ -631,16 +642,17 @@ function review(){
   const card=p=>{const x=p.next,lt=diffD(x.due,T)<0;return `<div class="dcard2"><div class="dtop"><span class="sdot" style="background:${SUBC[p.l.subject]||'#8c8c8c'}"></span><span class="dsub">${esc(p.l.subject||'')}</span><span class="dbadge ${lt?'late':''}">${lt?`${-diffD(x.due,T)}일 밀림`:'오늘'} · ${stageLbl(x)}</span></div>
     <a class="dtt" href="#lec-${p.l.i}">${esc(p.l.title)}</a>
     <div class="ret"><div class="rbar"><i style="width:${Math.round(p.ret*100)}%"></i></div><span>기억 유지 약 ${Math.round(p.ret*100)}%</span></div>
-    <div class="dact"><a class="ghostb sm2" href="#lec-${p.l.i}">강의 다시 보기</a><button class="cta sm2" data-rvdone="${esc(p.key)}" data-k="${x.k}">복습 완료</button></div></div>`};
-  const rows=P.map(p=>`<div class="prow"><div class="pt"><span class="sdot" style="background:${SUBC[p.l.subject]||'#8c8c8c'}"></span><a href="#lec-${p.l.i}">${esc(p.l.title)}</a><small>${fmtMD(p.st)} 학습 · 기억 ${Math.round(p.ret*100)}%</small></div>
-    <div class="steps">${p.stages.map(x=>`<button class="st ${x.state}" data-rvdone="${esc(p.key)}" data-k="${x.k}" title="${x.d}일차 · ${fmtMD(x.due)}${x.ok?' 완료 (누르면 취소)':''}"><b>${x.ok?'✓':x.d}</b><span>${fmtMD(x.due)}</span></button>`).join('')}</div></div>`).join('');
+    ${p.stale?`<div class="stale">오래 방치돼서 기억이 많이 빠졌어요. <b>처음부터 다시</b> 하는 걸 추천해요.</div>`:''}
+    <div class="dact">${p.stale?`<button class="ghostb sm2" data-rvreset="${esc(p.key)}">처음부터 다시</button>`:`<a class="ghostb sm2" href="#lec-${p.l.i}">강의 다시 보기</a>`}<button class="cta sm2" data-rvdone="${esc(p.key)}" data-k="${x.k}">복습 완료</button></div></div>`};
+  const rows=P.map(p=>`<div class="prow"><div class="pt"><span class="sdot" style="background:${SUBC[p.l.subject]||'#8c8c8c'}"></span><a href="#lec-${p.l.i}">${esc(p.l.title)}</a><small>${fmtMD(p.st)} ${p.reset?'다시 시작':'학습'} · 기억 ${Math.round(p.ret*100)}%${p.stale?' · <em style="color:#ff8a73;font-style:normal">처음부터 다시 추천</em>':''}</small></div>
+    <div class="steps">${p.stages.map(x=>`<button class="st ${x.state}" ${x.ok||x===p.next?`data-rvdone="${esc(p.key)}" data-k="${x.k}"`:'disabled'} title="${x.d}일차 · ${x.ok?fmtMD(x.doneOn)+' 완료 (누르면 취소)':(x===p.next?fmtMD(x.due)+' 예정 · 누르면 오늘 완료':fmtMD(x.due)+' 예상')}"><b>${x.ok?'✓':x.d}</b><span>${fmtMD(x.ok?x.doneOn:x.due)}</span></button>`).join('')}</div></div>`).join('');
   return `<div class="rvwrap">
   <div class="stats"><div class="stat"><b>${due.length}</b><span>오늘 복습할 강의</span></div><div class="stat"><b>${late}</b><span>밀린 복습</span></div><div class="stat"><b>${week}</b><span>7일 안에 예정</span></div><div class="stat"><b>${avg}%</b><span>평균 기억 유지 (추정)</span></div></div>
   <section class="rcard" style="margin-top:0"><div class="rvh"><div><h2 style="font-size:22px">망각곡선</h2><p class="sub2">복습 안 하면 하루 만에 약 1/3만 남아요. 1·3·7·14·30일에 복습하면 곡선이 점점 완만해져요.</p></div><div class="lg"><span><i style="background:#3b82f6"></i>복습함</span><span><i class="dash"></i>복습 안 함</span><span><i class="dotm"></i>복습 시점</span></div></div>${curveSvgHtml()}<p class="note2">에빙하우스 망각곡선을 단순화한 모델이에요. 실제 기억은 사람·과목마다 달라요.</p></section>
   ${memHtml()}
   <section class="rcard"><div class="rvh"><h2 style="font-size:22px">오늘 할 복습</h2><span class="sub2">${fmtMD(T)} (${W7[T.getDay()]})</span></div>${due.length?`<div class="dgrid">${due.map(card).join('')}</div>`:'<p class="empty">오늘은 복습할 강의가 없어요. 🎉</p>'}</section>
   <section class="rcard"><div class="rvh"><h2 style="font-size:22px">앞으로 2주 복습 일정</h2></div><div class="tline">${tl}</div></section>
-  <section class="rcard"><div class="rvh"><div><h2 style="font-size:22px">강의별 복습 진행</h2><p class="sub2">동그라미를 누르면 완료 체크돼요. 체크는 이 기기에 저장돼요.</p></div><div class="lg"><span><i class="st-done"></i>완료</span><span><i class="st-today"></i>오늘</span><span><i class="st-late"></i>밀림</span><span><i class="st-soon"></i>예정</span></div></div><div class="prows">${rows}</div></section>
+  <section class="rcard"><div class="rvh"><div><h2 style="font-size:22px">강의별 복습 진행</h2><p class="sub2">다음 차례 동그라미를 누르면 오늘 날짜로 완료돼요. 다음 복습일은 <b>실제 복습한 날</b>부터 다시 계산돼요. 체크는 이 기기에 저장돼요.</p></div><div class="lg"><span><i class="st-done"></i>완료</span><span><i class="st-today"></i>오늘</span><span><i class="st-late"></i>밀림</span><span><i class="st-soon"></i>예정</span></div></div><div class="prows">${rows}</div></section>
   </div>`;
 }
 function report(){
@@ -695,7 +707,8 @@ document.addEventListener('click',e=>{
   const rp=e.target.closest('[data-rp]');if(rp){e.preventDefault();rpSel=rp.dataset.rp;route();return}
   const mv=e.target.closest('[data-memv]');if(mv){memView=mv.dataset.memv;memSubj=null;const y=scrollY;route();scrollTo({top:y});return}
   const rt=e.target.closest('[data-rptab]');if(rt){rpTab=rt.dataset.rptab;route();return}
-  const rd=e.target.closest('[data-rvdone]');if(rd){const v=rvStore.get(),k=+rd.dataset.k,a=v[rd.dataset.rvdone]||[];if(a[k]){a.length=k}else{const n=new Date();for(let j=0;j<=k;j++)if(!a[j])a[j]=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}v[rd.dataset.rvdone]=a;rvStore.set(v);const y=scrollY;route();scrollTo({top:y});return}
+  const rr=e.target.closest('[data-rvreset]');if(rr){const v=rvStore.get();v[rr.dataset.rvreset]={s:ymdS(todayD()),d:[]};rvStore.set(v);const y=scrollY;route();scrollTo({top:y});return}
+  const rd=e.target.closest('[data-rvdone]');if(rd){const v=rvStore.get(),key=rd.dataset.rvdone,k=+rd.dataset.k,rec=rvRec(v,key);if(k<rec.d.length){rec.d.length=k}else if(k===rec.d.length){rec.d.push(ymdS(todayD()))}v[key]={s:rec.s,d:rec.d};rvStore.set(v);const y=scrollY;route();scrollTo({top:y});return}
   const dy=e.target.closest('[data-dy]');if(dy){e.preventDefault();dySel=dy.dataset.dy;route();return}
   if(e.target.closest('[data-fbopen]')){fbOpen=!fbOpen;const y=scrollY;route();scrollTo({top:y});return}
   const b=e.target.closest('[data-fbt]');if(b){fbType=b.dataset.fbt;document.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))}});
