@@ -325,14 +325,12 @@ function detail(i){
 function diary(){
   const head=`<section class="phead"><h1>오늘의 일기</h1><p>편입 준비하면서 매일 남기는 기록.</p></section>`;
   if(!DIARY.length)return head+'<p class="empty" style="margin-top:30px">아직 일기가 없어요.</p>';
-  const DY=864e5,ws=d=>{const t=new Date(String(d).slice(0,10)+'T00:00:00');return new Date(t-((t.getDay()+6)%7)*DY)},mdd=t=>`${t.getMonth()+1}.${String(t.getDate()).padStart(2,'0')}`;
-  const s0=ws(D.site?.startDate||DIARY[DIARY.length-1].date),wn=d=>Math.max(1,Math.floor((ws(d)-s0)/(7*DY))+1);
-  const curN=Math.max(wn(new Date().toISOString()),...DIARY.map(d=>wn(d.date)));
-  const sel=dySel&&+dySel<=curN?+dySel:curN;
-  const items=DIARY.filter(d=>wn(d.date)===sel);
-  const toc=[];for(let n=1;n<=curN;n++){const st=new Date(+s0+(n-1)*7*DY),c=DIARY.filter(d=>wn(d.date)===n).length;
-    toc.push(`<a href="#diary" data-dy="${n}" class="${n===sel?'on':''}"><b>${n}주차</b><span>${mdd(st)} ~ ${mdd(new Date(+st+6*DY))} · ${c}개</span></a>`)}
-  return head+`<div class="rwrap"><nav class="toc">${toc.join('')}</nav><div>${items.length?items.map(d=>{const p=String(d.date||'').split('-');return `<article class="entry" style="border-top:0;border-bottom:1px solid var(--line);padding-top:0;padding-bottom:30px;margin-bottom:30px"><div class="d">${esc(p[1]||'')}.${esc(p[2]||'')}<small>${esc(p[0]||'')}</small></div><div><h2>${esc(d.title)}</h2><div class="body">${esc(d.body)}</div>${(d.images||[]).map(x=>`<img src="${esc(x)}" alt="" loading="lazy">`).join('')}</div></article>`}).join(''):'<p class="empty">이 주에는 쓴 일기가 없어요.</p>'}</div></div>`;
+  const dates=[...new Set(DIARY.map(d=>String(d.date||'')))].filter(Boolean).sort().reverse();
+  const sel=dates.includes(dySel)?dySel:dates[0];
+  const W=['일','월','화','수','목','금','토'],wd=d=>W[new Date(d+'T00:00:00').getDay()]||'';
+  const items=DIARY.filter(d=>d.date===sel);
+  const toc=dates.map(d=>{const p=d.split('-'),c=DIARY.filter(x=>x.date===d).length;return `<a href="#diary" data-dy="${esc(d)}" class="${d===sel?'on':''}"><b>${+p[1]}월 ${+p[2]}일 (${wd(d)})</b><span>${c}개</span></a>`}).join('');
+  return head+`<div class="rwrap"><nav class="toc">${toc}</nav><div>${items.map(d=>{const p=String(d.date||'').split('-');return `<article class="entry" style="border-top:0;border-bottom:1px solid var(--line);padding-top:0;padding-bottom:30px;margin-bottom:30px"><div class="d">${esc(p[1]||'')}.${esc(p[2]||'')}<small>${esc(p[0]||'')}</small></div><div><h2>${esc(d.title)}</h2><div class="body">${esc(d.body)}</div>${(d.images||[]).map(x=>`<img src="${esc(x)}" alt="" loading="lazy">`).join('')}</div></article>`}).join('')}</div></div>`;
 }
 function acard(a){
   const [c1,c2]=ACOL[a.category]||ACOL['기타'],url=okUrl(a.url)?a.url:'';
