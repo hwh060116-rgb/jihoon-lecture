@@ -103,6 +103,30 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 
 footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;margin-top:60px;text-align:center}
 
+
+/* feedback */
+.fb{margin-top:48px;border-top:1px solid var(--line);padding-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:36px;align-items:start}
+.fb h2{font-size:24px;font-weight:900}
+.fb .sub{color:var(--mute);margin:6px 0 20px;font-size:15px}
+.fbform{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.fbform textarea,.fbform input{background:#1b1b1b;border:1px solid #2e2e2e;border-radius:12px;padding:12px 14px;color:#fff;font:inherit;font-size:16px;width:100%}
+.fbform textarea{min-height:140px;resize:vertical}
+.fbform .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.fbtype{display:flex;gap:6px;flex-wrap:wrap}
+.fbtype button{border:1px solid #333;border-radius:99px;padding:7px 14px;min-height:38px;color:#d4d4d4;font-size:14px;font-weight:600}
+.fbtype button.on{background:#fff;color:#0b0b0b;border-color:#fff}
+.fbmsg{font-size:14px;color:#22c55e;min-height:1.2em}
+.pass{background:linear-gradient(160deg,#1c1c1c,#111);border:1px solid #2e2e2e;border-radius:16px;padding:22px;display:grid;gap:10px;position:sticky;top:88px}
+.pass .tag{justify-self:start;background:#ff4d2e;color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px}
+.pass .price{font-size:32px;font-weight:900;letter-spacing:-.04em}
+.pass .price .per{font-size:16px;color:var(--mute);font-weight:500;margin-left:6px}
+.pass ul{margin:0;padding-left:18px;color:#d4d4d4;font-size:14px;display:grid;gap:4px}
+.qa{display:grid;gap:14px;margin-top:28px}
+.qitem{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.qitem .q{font-weight:700}
+.qitem .q small,.qitem .a small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-bottom:4px}
+.qitem .a{background:#161616;border-radius:10px;padding:14px;white-space:pre-wrap;color:#e5e5e5;border-left:3px solid #fff}
+@media(max-width:900px){.fb{grid-template-columns:minmax(0,1fr)}.pass{position:static;order:-1}}
 /* agora */
 .ahero{padding:clamp(48px,7vw,88px) 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .ahero h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.04em}
@@ -237,6 +261,7 @@ function detail(i){
     ${l.desc?`<p class="ddesc">${esc(l.desc)}</p>`:''}
   </div>
   <aside class="side"><h3>강의 자료 ${files.length}</h3>${files.length?files.map(f=>`<div class="frow"><div class="ftype">${ftype(f.path)}</div><div class="fname">${esc(f.name)}</div><a class="dl" href="${esc(f.path)}" target="_blank" rel="noopener" download>받기</a></div>`).join(''):'<p class="empty">이 강의는 자료가 없어요.</p>'}</aside></div>
+  ${feedback(l)}
   ${rel.length?row('rel',`${CATS[l.cat]} 다른 강의`,rel.map(card).join(''),'#'+l.cat):''}`;
 }
 function diary(){
@@ -262,6 +287,24 @@ function agora(){
   return `<section class="ahero"><div><h1>아고라</h1><p>수능, 편입, 공무원, 회계사… 각자 공부한 걸 강의로 나누는 사람들의 강의실. 공개한 강의실만 모여 있어요.</p></div><button class="cta" data-reg>내 강의실 등록</button></section>
   <div class="abar"><div class="filters">${['전체',...ACATS].map(c=>`<button class="fchip ${c===afilt?'on':''}" data-af="${c}">${c}${c==='전체'?'':` ${AGORA.filter(a=>a.category===c).length}`}</button>`).join('')}</div><input class="search" id="aq" type="search" placeholder="이름, 과목 검색" value="${esc(aq)}"></div>
   <div class="agrid" id="agrid">${agoraGrid()}</div>`;
+}
+
+let fbType='질문';
+function feedback(l){
+  const qa=(l.feedback||[]).filter(x=>x.a);
+  return `<section class="fb" id="fb"><div>
+    <h2>이 강의 피드백</h2><p class="sub">막힌 부분, 내 풀이 검토, 답안 첨삭… 멘토가 직접 답해줘요.</p>
+    <form class="fbform" id="fbForm" data-lec="${l.i}">
+      <div class="fbtype">${['질문','풀이 검토','답안 첨삭','공부 방향'].map(t=>`<button type="button" class="${t===fbType?'on':''}" data-fbt="${t}">${t}</button>`).join('')}</div>
+      <textarea id="fbText" required maxlength="3000" placeholder="예: 12분쯤 라그랑주 식에서 λ 부호를 왜 이렇게 잡는지 모르겠어요. 제 풀이는 이렇습니다…"></textarea>
+      <div class="row2"><input id="fbName" maxlength="20" placeholder="닉네임"><button class="cta" style="min-height:46px">피드백 요청</button></div>
+      <div class="fbmsg" id="fbMsg"></div>
+    </form>
+    <div class="qa">${qa.length?qa.map(x=>`<div class="qitem"><div class="q"><small>${esc(x.type||'질문')} · ${esc(x.who||'익명')} · ${esc(ymd(x.date))}</small>${esc(x.q)}</div><div class="a"><small>멘토 답변</small>${esc(x.a)}</div></div>`).join(''):'<p class="empty">아직 공개된 피드백이 없어요. 첫 질문을 남겨 보세요.</p>'}</div>
+  </div>
+  <aside class="pass"><span class="tag">베타 · 지금은 무료</span><div style="font-weight:800">멘토 1년 기록 이용권</div><div class="price">20,000원<span class="per">/ 1년</span></div>
+    <ul><li>멘토가 1년간 공부한 강의 전체</li><li>강의별 피드백 요청</li><li>강의 자료 전부 다운로드</li></ul>
+    <div style="font-size:13px;color:var(--mute)">결제는 정식 오픈 때 열려요. 베타 기간엔 무료로 피드백을 신청할 수 있어요.</div></aside></section>`;
 }
 function route(){
   const h=location.hash.slice(1);let r='home',html;
@@ -300,6 +343,13 @@ $('#regForm').addEventListener('submit',e=>{e.preventDefault();if(!okUrl($('#rUr
   const u=`https://github.com/hwh060116-rgb/jihoon-lecture/issues/new?title=${encodeURIComponent('[아고라 등록] '+$('#rName').value)}&body=${encodeURIComponent(regText())}&labels=agora`;
   window.open(u,'_blank','noopener');$('#rMsg').textContent='GitHub 신청 창을 열었어요. Submit을 누르면 접수돼요.'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#reg').classList.remove('on')});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fbt]');if(b){fbType=b.dataset.fbt;document.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))}});
+document.addEventListener('submit',e=>{if(e.target.id!=='fbForm')return;e.preventDefault();
+  const l=LECS.find(x=>x.i===+e.target.dataset.lec);if(!l)return;
+  const body=`[피드백 요청]\n강의: ${l.title}\n유형: ${fbType}\n닉네임: ${$('#fbName').value||'익명'}\n\n${$('#fbText').value}`;
+  const u=`https://github.com/hwh060116-rgb/jihoon-lecture/issues/new?title=${encodeURIComponent('[피드백] '+l.title.slice(0,40))}&body=${encodeURIComponent(body)}`;
+  window.open(u,'_blank','noopener');$('#fbMsg').textContent='신청 창을 열었어요. Submit을 누르면 멘토에게 전달돼요.'});
 window.addEventListener('hashchange',()=>{filt='전체';route()});
 $('#siteTitle').textContent=SITE.title||'편입 강의실';document.title=SITE.title||document.title;
 $('#foot').textContent=`© ${new Date().getFullYear()} ${SITE.title||''}`;
