@@ -142,6 +142,37 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
 .fb1 select{background:#1b1b1b;border:1px solid #2e2e2e;border-radius:12px;padding:11px 14px;min-height:46px;color:#fff;font:inherit;font-size:16px;width:100%}
 .qq{font-size:14px;color:var(--mute)}
 .fb1 .qitem .a{border-left:3px solid #fff;background:#161616;border-radius:10px;padding:14px;white-space:pre-wrap;color:#e5e5e5}
+
+/* ai */
+.ai{margin-top:28px;background:linear-gradient(160deg,#151a2b,#111);border:1px solid #2a3350;border-radius:16px;padding:22px;display:grid;gap:14px}
+.ai .h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai .h b{font-size:18px;font-weight:900}
+.aibadge{font-size:12px;font-weight:800;background:#3b82f6;color:#fff;border-radius:6px;padding:3px 8px}
+.ai .basis{font-size:13px;color:#8ea0c8}
+.ai .sum{color:#e5e5e5;white-space:pre-wrap}
+.aigrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aibox{background:#0e1220;border-radius:12px;padding:14px}
+.aibox h4{margin:0 0 8px;font-size:14px;color:#b7c4e6}
+.aibox ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;color:#d4d4d4}
+.aiwait{color:#8ea0c8;font-size:14px}
+.rp{max-width:900px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);display:grid;gap:18px;margin-top:24px}
+.rcard .wk{color:var(--mute);font-size:14px}
+.rcard h2{font-size:clamp(22px,3vw,30px);font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{background:#0f0f0f;border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em}
+.stat span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:80px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:99px;background:#fff}
+.bar em{font-style:normal;color:var(--mute);text-align:right}
+.rsec h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.rsec ul{margin:0;padding-left:18px;display:grid;gap:6px;color:#d4d4d4}
+.past{display:grid;gap:2px;margin-top:30px}
+.past a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);color:#d4d4d4}
+.past a.on{color:#fff;font-weight:700}
+@media(max-width:760px){.aigrid{grid-template-columns:minmax(0,1fr)}}
 /* agora */
 .ahero{padding:clamp(48px,7vw,88px) 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .ahero h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.04em}
@@ -193,6 +224,7 @@ a.acard:hover{border-color:#555;transform:translateY(-2px)}
     <a href="#concept" data-r="concept">개념</a>
     <a href="#strategy" data-r="strategy">시험 공략법</a>
     <a href="#diary" data-r="diary">오늘의 일기</a>
+    <a href="#report" data-r="report">AI 리포트</a>
     <a href="#agora" data-r="agora">아고라</a>
   </nav>
 </div></header>
@@ -274,6 +306,7 @@ function detail(i){
     <h1 class="dtitle">${esc(l.title)}</h1>
     <div class="dmeta">${esc(l.subject||'기타')} · ${esc(CATS[l.cat])} · ${esc(ymd(l.date))}</div>
     ${l.desc?`<p class="ddesc">${esc(l.desc)}</p>`:''}
+    ${aiBlock(l)}
   </div>
   <aside class="side"><h3>강의 자료 ${files.length}</h3>${files.length?files.map(f=>`<div class="frow"><div class="ftype">${ftype(f.path)}</div><div class="fname">${esc(f.name)}</div><a class="dl" href="${esc(f.path)}" target="_blank" rel="noopener" download>받기</a></div>`).join(''):'<p class="empty">이 강의는 자료가 없어요.</p>'}</aside></div>
   ${feedback(l)}
@@ -326,12 +359,40 @@ function feedback(l){
     <div class="qa">${fb.length?fb.map(x=>{const mm=AGORA.find(y=>y.name===x.mentor)||{name:x.mentor||'멘토',category:'기타'};return `<article class="qitem"><div class="mhead">${mAv(mm,40)}<div><b style="display:block">${esc(mm.name)}</b><small>${esc(mm.category)} 멘토 · ${esc(x.type||'피드백')} · ${esc(ymd(x.date))}${x.sample?' · 예시':''}</small></div></div>${x.q?`<div class="qq">멘티 질문 · ${esc(x.q)}</div>`:''}<div class="a">${esc(x.body||x.a)}</div></article>`}).join(''):'<p class="empty">아직 받은 멘토 피드백이 없어요.</p>'}</div>
   </section>`;
 }
+
+const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+function aiBlock(l){
+  const a=l.ai;
+  if(!a||!a.summary)return `<div class="ai"><div class="h"><span class="aibadge">AI</span><b>AI 강의 분석</b></div><div class="aiwait">새로 올린 강의는 매일 밤 AI가 분석해서 여기에 요약을 붙여요.</div></div>`;
+  return `<div class="ai"><div class="h"><span class="aibadge">AI</span><b>AI 강의 분석</b><span class="basis">${esc(ymd(a.date))} · ${esc(a.basis||'')}${a.sample?' · 예시':''}</span></div>
+  <div class="sum">${esc(a.summary)}</div>
+  <div class="aigrid"><div class="aibox"><h4>핵심 포인트</h4><ul>${li(a.points)}</ul></div><div class="aibox"><h4>보완하면 좋을 점</h4><ul>${li(a.gaps)}</ul></div><div class="aibox"><h4>예상 시험 질문</h4><ul>${li(a.questions)}</ul></div></div></div>`;
+}
+let rpSel=null;
+function report(){
+  const R=[...(D.reports||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const r=R.find(x=>x.id===rpSel)||R[0];
+  if(!r)return `<section class="phead"><h1>AI 리포트</h1><p>매주 AI가 내 강의·일기·멘토 피드백을 모아 학습 리포트를 발간해요.</p></section><div class="rcard"><p class="empty">첫 리포트는 이번 주 일요일 밤에 나와요.</p></div>`;
+  const by=r.stats?.bySubject||{},mx=Math.max(1,...Object.values(by));
+  return `<section class="phead"><h1>AI 리포트</h1><p>매주 AI가 내 강의·일기·멘토 피드백을 모아 학습 리포트를 발간해요.</p></section>
+  <div class="rp"><article class="rcard"><div><div class="wk">${esc(r.week||'')} · ${esc(ymd(r.date))} 발간</div><h2>${esc(r.title)}</h2></div>
+  <div class="stats"><div class="stat"><b>${+(r.stats?.lectures||0)}</b><span>올린 강의</span></div><div class="stat"><b>${+(r.stats?.diary||0)}</b><span>쓴 일기</span></div><div class="stat"><b>${+(r.stats?.feedback||0)}</b><span>받은 멘토 피드백</span></div>${r.stats?.dday?`<div class="stat"><b>${esc(r.stats.dday)}</b><span>시험까지</span></div>`:''}</div>
+  ${Object.keys(by).length?`<div class="rsec"><h3>과목별 학습</h3><div class="bars">${Object.entries(by).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.round(+v/mx*100)}%"></i><em>${+v}</em></div>`).join('')}</div></div>`:''}
+  <div class="rsec"><h3>이번 주 요약</h3><p style="margin:0;color:#d4d4d4;white-space:pre-wrap">${esc(r.summary)}</p></div>
+  ${r.strengths?.length?`<div class="rsec"><h3>잘한 점</h3><ul>${li(r.strengths)}</ul></div>`:''}
+  ${r.weak?.length?`<div class="rsec"><h3>약점·반복해서 막힌 곳</h3><ul>${li(r.weak)}</ul></div>`:''}
+  ${r.feedbackDigest?`<div class="rsec"><h3>멘토 피드백 한 줄 정리</h3><p style="margin:0;color:#d4d4d4">${esc(r.feedbackDigest)}</p></div>`:''}
+  ${r.plan?.length?`<div class="rsec"><h3>다음 주 추천 계획</h3><ul>${li(r.plan)}</ul></div>`:''}
+  </article>
+  ${R.length>1?`<div class="past"><h3 style="font-size:16px;margin-bottom:6px">지난 리포트</h3>${R.map(x=>`<a href="#report" data-rp="${esc(x.id)}" class="${x===r?'on':''}"><span>${esc(x.title)}</span><span>${esc(x.week||'')}</span></a>`).join('')}</div>`:''}</div>`;
+}
 function route(){
   const h=location.hash.slice(1);let r='home',html;
   if(h.startsWith('lec-')){html=detail(+h.slice(4));const l=LECS.find(x=>x.i===+h.slice(4));r=l?l.cat:'concept'}
   else if(CATS[h]){r=h;html=list(h)}
   else if(h==='diary'){r='diary';html=diary()}
   else if(h==='agora'){r='agora';html=agora()}
+  else if(h==='report'){r='report';html=report()}
   else html=home();
   $('#app').innerHTML=html;
   for(const a of document.querySelectorAll('#menu a'))a.classList.toggle('on',a.dataset.r===r);
@@ -365,6 +426,7 @@ $('#regForm').addEventListener('submit',e=>{e.preventDefault();if(!okUrl($('#rUr
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#reg').classList.remove('on')});
 
 document.addEventListener('click',e=>{
+  const rp=e.target.closest('[data-rp]');if(rp){e.preventDefault();rpSel=rp.dataset.rp;route();return}
   if(e.target.closest('[data-fbopen]')){fbOpen=!fbOpen;const y=scrollY;route();scrollTo({top:y});return}
   const b=e.target.closest('[data-fbt]');if(b){fbType=b.dataset.fbt;document.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='fbForm')return;e.preventDefault();

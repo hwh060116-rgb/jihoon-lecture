@@ -116,6 +116,7 @@ input[type=file]::file-selector-button{background:#262626;color:#fff;border:0;bo
         <label>날짜<input type="date" id="lDate" required></label>
       </div>
       <label>유튜브 링크 <span class="h">유튜브에 '일부 공개'로 올린 뒤 주소 붙여넣기</span><input type="url" id="lYt" placeholder="https://youtu.be/..."></label>
+      <label>강의 노트·대본 <span class="h">AI 분석용. 강의에서 말한 내용을 대충 적거나 자막을 붙여넣으면 분석이 정확해져요</span><textarea id="lNotes" maxlength="30000" style="min-height:100px" placeholder="예: 라그랑주 함수 정의 → 1계 조건 3개 → λ 해석 → 예제 2개 → 자주 하는 실수"></textarea></label>
       <label>설명<textarea id="lDesc" maxlength="4000" placeholder="이 강의에서 다루는 내용, 선수 지식 등"></textarea></label>
       <div id="fbBox" class="hidden" style="display:grid;gap:12px;border:1px dashed #333;border-radius:14px;padding:16px">
         <div style="font-weight:800">멘토 피드백 게시 <span class="h" style="font-weight:400;color:var(--mute);font-size:13px">신청함에 온 멘토 피드백을 옮겨 게시해요</span></div>
@@ -251,7 +252,8 @@ $('#lecForm').addEventListener('submit',e=>{e.preventDefault();withData(async()=
   const yt=$('#lYt').value.trim();if(yt&&!ytId(yt))throw new Error('유튜브 주소를 확인해 주세요');
   const files=[];for(const f of $('#lFiles').files){say('#lMsg',`자료 올리는 중… ${f.name}`);files.push({name:f.name,path:await upload(f,'files','자료')})}
   let thumb=editLec?.thumb||'';const t=$('#lThumb').files[0];if(t){say('#lMsg','썸네일 올리는 중…');thumb=await upload(t,'images','썸네일')}
-  const entry={id:editLec?.id||String(Date.now()),cat:document.querySelector('[name=cat]:checked').value,subject:$('#lSubj').value,date:$('#lDate').value,short:$('#lShort').value.trim(),title:$('#lTitle').value.trim(),youtube:yt,desc:$('#lDesc').value.trim(),files:[...(editLec?.files||[]),...files],feedback:editLec?.feedback||[]};
+  const entry={id:editLec?.id||String(Date.now()),cat:document.querySelector('[name=cat]:checked').value,subject:$('#lSubj').value,date:$('#lDate').value,short:$('#lShort').value.trim(),title:$('#lTitle').value.trim(),youtube:yt,desc:$('#lDesc').value.trim(),files:[...(editLec?.files||[]),...files],feedback:editLec?.feedback||[],notes:$('#lNotes').value.trim()};
+  if(editLec?.ai){entry.ai=editLec.ai;if(entry.title!==editLec.title||entry.desc!==(editLec.desc||'')||entry.notes!==(editLec.notes||'')||entry.youtube!==(editLec.youtube||'')||files.length)entry.aiStale=true}
   if(thumb)entry.thumb=thumb;
   say('#lMsg','사이트에 저장 중…');
   const i=data.lectures.findIndex(l=>l.id===entry.id);i>=0?data.lectures[i]=entry:data.lectures.unshift(entry);
@@ -284,7 +286,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-el]');
   if(el){const l=data.lectures.find(x=>x.id===el.dataset.el);if(!l)return;editLec=JSON.parse(JSON.stringify(l));tab('lec');
     document.querySelector(`[name=cat][value=${l.cat==='strategy'?'strategy':'concept'}]`).checked=true;
-    $('#lTitle').value=l.title||'';$('#lShort').value=l.short||'';$('#lSubj').value=l.subject||'기타';$('#lDate').value=l.date||today();$('#lYt').value=l.youtube||'';$('#lDesc').value=l.desc||'';
+    $('#lTitle').value=l.title||'';$('#lShort').value=l.short||'';$('#lSubj').value=l.subject||'기타';$('#lDate').value=l.date||today();$('#lYt').value=l.youtube||'';$('#lDesc').value=l.desc||'';$('#lNotes').value=l.notes||'';
     $('#lecHead').textContent='강의 수정';$('#lBtn').textContent='수정 저장';$('#lCancel').classList.remove('hidden');fileList();preview();fbRender();scrollTo({top:0});return}
   const ed=e.target.closest('[data-ed]');
   if(ed){const d=data.diary.find(x=>x.id===ed.dataset.ed);if(!d)return;editDiary=JSON.parse(JSON.stringify(d));tab('diary');
