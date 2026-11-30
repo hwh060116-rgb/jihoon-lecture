@@ -173,6 +173,16 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
 .past a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);color:#d4d4d4}
 .past a.on{color:#fff;font-weight:700}
 @media(max-width:760px){.aigrid{grid-template-columns:minmax(0,1fr)}}
+
+.rwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start;margin-top:28px;max-width:1100px}
+.toc{display:flex;flex-direction:column;gap:4px;position:sticky;top:88px}
+.toc a,.toc .soon{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;border:1px solid transparent}
+.toc b{font-weight:800;font-size:15px;white-space:nowrap}
+.toc span{font-size:12px;color:var(--mute);white-space:nowrap}
+.toc a:hover{background:#161616}
+.toc a.on{background:#fff;color:#0b0b0b}.toc a.on span{color:#555}
+.toc .soon{color:#555;border:1px dashed #262626}.toc .soon span{color:#444}
+@media(max-width:800px){.rwrap{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.toc a,.toc .soon{flex:none;flex-direction:column;align-items:flex-start;gap:2px}}
 /* agora */
 .ahero{padding:clamp(48px,7vw,88px) 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .ahero h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.04em}
@@ -369,13 +379,23 @@ function aiBlock(l){
   <div class="aigrid"><div class="aibox"><h4>핵심 포인트</h4><ul>${li(a.points)}</ul></div><div class="aibox"><h4>보완하면 좋을 점</h4><ul>${li(a.gaps)}</ul></div><div class="aibox"><h4>예상 시험 질문</h4><ul>${li(a.questions)}</ul></div></div></div>`;
 }
 let rpSel=null;
+const DAY=864e5;
+function wkStart(d){const t=new Date(String(d).slice(0,10)+'T00:00:00');const g=(t.getDay()+6)%7;return new Date(t-g*DAY)}
+const md=t=>`${t.getMonth()+1}.${String(t.getDate()).padStart(2,'0')}`;
 function report(){
-  const R=[...(D.reports||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  const r=R.find(x=>x.id===rpSel)||R[0];
-  if(!r)return `<section class="phead"><h1>AI 리포트</h1><p>매주 AI가 내 강의·일기·멘토 피드백을 모아 학습 리포트를 발간해요.</p></section><div class="rcard"><p class="empty">첫 리포트는 이번 주 일요일 밤에 나와요.</p></div>`;
+  const R=[...(D.reports||[])].filter(x=>x.date).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const head=`<section class="phead"><h1>AI 리포트</h1><p>매주 AI가 내 강의·일기·멘토 피드백을 모아 학습 리포트를 발간해요.</p></section>`;
+  if(!R.length)return head+`<div class="rcard"><p class="empty">첫 리포트는 이번 주 일요일 밤에 나와요.</p></div>`;
+  const s0=wkStart(D.site?.startDate||R[0].date);
+  const num=r=>+r.n||Math.floor((wkStart(r.date)-s0)/(7*DAY))+1;
+  const byN=new Map(R.map(r=>[num(r),r]));
+  const lastN=Math.max(...byN.keys()),curN=Math.max(lastN,Math.floor((wkStart(new Date().toISOString())-s0)/(7*DAY))+1);
+  const sel=rpSel&&byN.get(+rpSel)?+rpSel:lastN, r=byN.get(sel);
+  const toc=[];for(let n=1;n<=curN+1;n++){const x=byN.get(n),st=new Date(+s0+(n-1)*7*DAY),en=new Date(+st+6*DAY);
+    toc.push(x?`<a href="#report" data-rp="${n}" class="${n===sel?'on':''}"><b>${n}주차</b><span>${md(st)} ~ ${md(en)}</span></a>`:`<div class="soon"><b>${n}주차</b><span>${n>curN?'다음 주':'발간 예정'}</span></div>`)}
   const by=r.stats?.bySubject||{},mx=Math.max(1,...Object.values(by));
-  return `<section class="phead"><h1>AI 리포트</h1><p>매주 AI가 내 강의·일기·멘토 피드백을 모아 학습 리포트를 발간해요.</p></section>
-  <div class="rp"><article class="rcard"><div><div class="wk">${esc(r.week||'')} · ${esc(ymd(r.date))} 발간</div><h2>${esc(r.title)}</h2></div>
+  return head+`<div class="rwrap"><nav class="toc">${toc.join('')}</nav>
+  <article class="rcard" style="margin-top:0"><div><div class="wk">${sel}주차 · ${esc(r.week||'')} · ${esc(ymd(r.date))} 발간${r.sample?' · 예시':''}</div><h2>${esc(r.title)}</h2></div>
   <div class="stats"><div class="stat"><b>${+(r.stats?.lectures||0)}</b><span>올린 강의</span></div><div class="stat"><b>${+(r.stats?.diary||0)}</b><span>쓴 일기</span></div><div class="stat"><b>${+(r.stats?.feedback||0)}</b><span>받은 멘토 피드백</span></div>${r.stats?.dday?`<div class="stat"><b>${esc(r.stats.dday)}</b><span>시험까지</span></div>`:''}</div>
   ${Object.keys(by).length?`<div class="rsec"><h3>과목별 학습</h3><div class="bars">${Object.entries(by).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.round(+v/mx*100)}%"></i><em>${+v}</em></div>`).join('')}</div></div>`:''}
   <div class="rsec"><h3>이번 주 요약</h3><p style="margin:0;color:#d4d4d4;white-space:pre-wrap">${esc(r.summary)}</p></div>
@@ -383,8 +403,7 @@ function report(){
   ${r.weak?.length?`<div class="rsec"><h3>약점·반복해서 막힌 곳</h3><ul>${li(r.weak)}</ul></div>`:''}
   ${r.feedbackDigest?`<div class="rsec"><h3>멘토 피드백 한 줄 정리</h3><p style="margin:0;color:#d4d4d4">${esc(r.feedbackDigest)}</p></div>`:''}
   ${r.plan?.length?`<div class="rsec"><h3>다음 주 추천 계획</h3><ul>${li(r.plan)}</ul></div>`:''}
-  </article>
-  ${R.length>1?`<div class="past"><h3 style="font-size:16px;margin-bottom:6px">지난 리포트</h3>${R.map(x=>`<a href="#report" data-rp="${esc(x.id)}" class="${x===r?'on':''}"><span>${esc(x.title)}</span><span>${esc(x.week||'')}</span></a>`).join('')}</div>`:''}</div>`;
+  </article></div>`;
 }
 function route(){
   const h=location.hash.slice(1);let r='home',html;
