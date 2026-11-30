@@ -93,5 +93,65 @@ window.SITE_DATA = {
       "body": "오늘부터 공부한 내용을 강의로 정리해서 올리기로 했다.\n가르치면서 제일 많이 배우는 건 나일 듯.",
       "images": []
     }
+  ],
+  "agora": [
+    {
+      "id": "a1",
+      "open": true,
+      "self": true,
+      "name": "지훈의 편입 강의실",
+      "who": "지훈",
+      "category": "편입",
+      "one": "연세대 경제·통계 편입, 직접 공부한 개념과 시험 공략법",
+      "url": "https://hwh060116-rgb.github.io/jihoon-lecture/",
+      "tags": [
+        "경제수학",
+        "수리통계",
+        "미시경제",
+        "거시경제"
+      ]
+    },
+    {
+      "id": "a2",
+      "open": true,
+      "sample": true,
+      "name": "수능 국어 연구소",
+      "who": "예시 운영자",
+      "category": "수능",
+      "one": "예시 카드: 실제 강의실이 등록되면 이렇게 보여요",
+      "url": "",
+      "tags": [
+        "독서",
+        "문학"
+      ]
+    },
+    {
+      "id": "a3",
+      "open": true,
+      "sample": true,
+      "name": "9급 행정학 노트",
+      "who": "예시 운영자",
+      "category": "공무원",
+      "one": "예시 카드: 신청 후 승인되면 공개돼요",
+      "url": "",
+      "tags": [
+        "행정학",
+        "행정법"
+      ]
+    },
+    {
+      "id": "a4",
+      "open": true,
+      "sample": true,
+      "name": "CPA 회계원리 정리방",
+      "who": "예시 운영자",
+      "category": "회계사",
+      "one": "예시 카드: 관리자 페이지에서 지울 수 있어요",
+      "url": "",
+      "tags": [
+        "재무회계",
+        "원가회계"
+      ]
+    }
   ]
 };

@@ -102,6 +102,43 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .entry img{max-width:100%;border-radius:12px;margin-top:16px;display:block}
 
 footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;margin-top:60px;text-align:center}
+
+/* agora */
+.ahero{padding:clamp(48px,7vw,88px) 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.ahero h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.04em}
+.ahero p{color:var(--mute);margin:12px 0 0;max-width:50ch}
+.cta{background:#fff;color:#0b0b0b;font-weight:800;border-radius:99px;padding:12px 22px;min-height:48px;white-space:nowrap}
+.abar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0 30px}
+.abar .filters{margin:0;flex:1}
+.search{background:#161616;border:1px solid #2e2e2e;border-radius:99px;padding:10px 16px;min-height:42px;color:#fff;font:inherit;font-size:15px;width:min(260px,100%)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+a.acard:hover{border-color:#555;transform:translateY(-2px)}
+.acover{height:88px;position:relative}
+.acover .av{position:absolute;left:18px;bottom:-26px;width:56px;height:56px;border-radius:16px;background:#0b0b0b;border:3px solid var(--card);display:grid;place-items:center;font-weight:900;font-size:22px}
+.acover .cat{position:absolute;right:12px;top:12px;background:#0b0b0bcc;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.abody{padding:36px 18px 18px;display:grid;gap:6px;flex:1}
+.abody h3{font-size:18px;font-weight:800}
+.abody .who{font-size:13px;color:var(--mute)}
+.abody .one{font-size:15px;color:#d4d4d4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tags span{font-size:12px;color:#bdbdbd;background:#222;border-radius:6px;padding:2px 8px}
+.go{margin-top:10px;font-size:14px;font-weight:700;color:#fff}
+.go.off{color:var(--mute);font-weight:500}
+.me{outline:1px solid #fff3}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:16px;z-index:20}
+.modal.on{display:grid}
+.mbox{background:#141414;border:1px solid #2a2a2a;border-radius:18px;padding:24px;width:min(520px,100%);max-height:92vh;overflow:auto;display:grid;gap:14px}
+.mbox h2{font-size:22px;font-weight:800}
+.mbox p{margin:-6px 0 0;color:var(--mute);font-size:14px}
+.mbox label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d4d4d4}
+.mbox input,.mbox select,.mbox textarea{background:#1b1b1b;border:1px solid #2e2e2e;border-radius:12px;padding:11px 14px;min-height:46px;color:#fff;font:inherit;font-size:16px;width:100%}
+.mbox .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:#bdbdbd}
+.mbox .chk input{width:20px;min-height:20px;margin-top:2px}
+.macts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ghostb{border:1px solid #333;border-radius:99px;padding:10px 18px;min-height:46px;color:#d4d4d4}
+.mmsg{font-size:14px;color:#22c55e;min-height:1.2em}
+@media(max-width:600px){.ahero{grid-template-columns:minmax(0,1fr)}.search{width:100%}}
 .hidden{display:none!important}
 @media(max-width:1100px){.track{grid-auto-columns:calc((100% - 3*20px)/4)}}
 @media(max-width:900px){.track{grid-auto-columns:calc((100% - 2*16px)/2.4);gap:16px}.detail{grid-template-columns:minmax(0,1fr)}.side{position:static}}
@@ -117,9 +154,23 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
     <a href="#concept" data-r="concept">개념</a>
     <a href="#strategy" data-r="strategy">시험 공략법</a>
     <a href="#diary" data-r="diary">오늘의 일기</a>
+    <a href="#agora" data-r="agora">아고라</a>
   </nav>
 </div></header>
 <main class="wrap" id="app"></main>
+<div class="modal" id="reg"><form class="mbox" id="regForm">
+  <h2>아고라에 내 강의실 등록</h2>
+  <p>신청하면 운영자가 확인한 뒤 아고라에 공개돼요.</p>
+  <label>강의실 이름<input id="rName" required maxlength="40" placeholder="예: 민지의 수능 국어 연구소"></label>
+  <label>운영자 닉네임<input id="rWho" required maxlength="20" placeholder="예: 민지"></label>
+  <label>분야<select id="rCat"></select></label>
+  <label>한 줄 소개<input id="rOne" required maxlength="80" placeholder="예: 6등급에서 1등급까지 간 독서 공부법"></label>
+  <label>강의실 주소<input id="rUrl" type="url" required placeholder="https://..."></label>
+  <label>다루는 과목 <span style="font-weight:400;color:#8c8c8c">쉼표로 구분</span><input id="rTags" maxlength="80" placeholder="예: 독서, 문학, 언어와 매체"></label>
+  <label class="chk"><input type="checkbox" id="rOk" required> 내 강의실을 아고라에 공개하는 것에 동의해요</label>
+  <div class="mmsg" id="rMsg"></div>
+  <div class="macts"><button type="button" class="ghostb" id="rClose">닫기</button><button type="button" class="ghostb" id="rCopy">신청 내용 복사</button><button class="cta">GitHub로 신청</button></div>
+</form></div>
 <footer><div class="wrap" id="foot"></div></footer>
 
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
@@ -131,6 +182,10 @@ const LECS=(D.lectures||[]).map((l,i)=>({...l,i})).sort((a,b)=>String(b.date).lo
 const DIARY=[...(D.diary||[])].map((d,i)=>({...d,i})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const CATS={concept:'개념',strategy:'시험 공략법'};
 const SUBJ=['경제수학','수리통계','미시경제','거시경제','기타'];
+const ACATS=['수능','편입','공무원','회계사','자격증','어학','기타'];
+const ACOL={'수능':['#f43f5e','#7f1d1d'],'편입':['#3b82f6','#1e3a8a'],'공무원':['#10b981','#065f46'],'회계사':['#f59e0b','#78350f'],'자격증':['#a855f7','#4c1d95'],'어학':['#06b6d4','#164e63'],'기타':['#525252','#171717']};
+const AGORA=(D.agora||[]).filter(a=>a.open!==false);
+let afilt='전체',aq='';
 const ART={'경제수학':['#ff7a3d','#c2410c'],'수리통계':['#3b82f6','#1e3a8a'],'미시경제':['#10b981','#065f46'],'거시경제':['#a855f7','#4c1d95'],'기타':['#525252','#171717']};
 let filt='전체';
 const $=s=>document.querySelector(s);
@@ -162,7 +217,8 @@ function home(){
   ${row('new','새로 올라온 강의',LECS.slice(0,10).map(card).join(''),'#concept')}
   ${row('concept','개념',LECS.filter(l=>l.cat==='concept').map(card).join(''),'#concept')}
   ${row('strategy','시험 공략법',LECS.filter(l=>l.cat==='strategy').map(card).join(''),'#strategy')}
-  ${row('diary','오늘의 일기',DIARY.map(dcard).join(''),'#diary')}`;
+  ${row('diary','오늘의 일기',DIARY.map(dcard).join(''),'#diary')}
+  ${row('agora','아고라 · 다른 사람들의 강의실',AGORA.map(acard).join(''),'#agora')}`;
 }
 function list(cat){
   const all=LECS.filter(l=>l.cat===cat),shown=all.filter(l=>filt==='전체'||l.subject===filt);
@@ -188,11 +244,32 @@ function diary(){
   return `<section class="phead"><h1>오늘의 일기</h1><p>편입 준비하면서 매일 남기는 기록.</p></section><div style="margin-top:30px">${DIARY.length?DIARY.map(d=>{const p=String(d.date||'').split('-');return `<article class="entry"><div class="d">${esc(p[1]||'')}.${esc(p[2]||'')}<small>${esc(p[0]||'')}</small></div><div><h2>${esc(d.title)}</h2><div class="body">${esc(d.body)}</div>${(d.images||[]).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div></article>`}).join(''):'<p class="empty">아직 일기가 없어요.</p>'}</div>`;
 }
 
+
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
+function acard(a){
+  const [c1,c2]=ACOL[a.category]||ACOL['기타'],url=okUrl(a.url)?a.url:'';
+  const inner=`<div class="acover" style="background:linear-gradient(135deg,${c1},${c2})"><span class="cat">${esc(a.category||'기타')}</span><div class="av">${esc(String(a.name||'?').trim().charAt(0))}</div></div>
+  <div class="abody"><h3>${esc(a.name)}</h3><div class="who">${esc(a.who||'')}${a.sample?' · 예시':''}</div><div class="one">${esc(a.one||'')}</div>
+  ${(a.tags||[]).length?`<div class="tags">${a.tags.slice(0,5).map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+  <div class="go ${url?'':'off'}">${url?(a.self?'내 강의실 · 여기예요':'강의실 들어가기 ↗'):'예시 카드예요'}</div></div>`;
+  return url&&!a.self?`<a class="acard" href="${esc(url)}" target="_blank" rel="noopener">${inner}</a>`:url&&a.self?`<a class="acard me" href="#">${inner}</a>`:`<div class="acard">${inner}</div>`;
+}
+function agoraList(){
+  const q=aq.trim().toLowerCase();
+  return AGORA.filter(a=>(afilt==='전체'||a.category===afilt)&&(!q||[a.name,a.who,a.one,...(a.tags||[])].join(' ').toLowerCase().includes(q)));
+}
+function agoraGrid(){const L=agoraList();return L.length?L.map(acard).join(''):'<p class="empty">조건에 맞는 강의실이 없어요.</p>'}
+function agora(){
+  return `<section class="ahero"><div><h1>아고라</h1><p>수능, 편입, 공무원, 회계사… 각자 공부한 걸 강의로 나누는 사람들의 강의실. 공개한 강의실만 모여 있어요.</p></div><button class="cta" data-reg>내 강의실 등록</button></section>
+  <div class="abar"><div class="filters">${['전체',...ACATS].map(c=>`<button class="fchip ${c===afilt?'on':''}" data-af="${c}">${c}${c==='전체'?'':` ${AGORA.filter(a=>a.category===c).length}`}</button>`).join('')}</div><input class="search" id="aq" type="search" placeholder="이름, 과목 검색" value="${esc(aq)}"></div>
+  <div class="agrid" id="agrid">${agoraGrid()}</div>`;
+}
 function route(){
   const h=location.hash.slice(1);let r='home',html;
   if(h.startsWith('lec-')){html=detail(+h.slice(4));const l=LECS.find(x=>x.i===+h.slice(4));r=l?l.cat:'concept'}
   else if(CATS[h]){r=h;html=list(h)}
   else if(h==='diary'){r='diary';html=diary()}
+  else if(h==='agora'){r='agora';html=agora()}
   else html=home();
   $('#app').innerHTML=html;
   for(const a of document.querySelectorAll('#menu a'))a.classList.toggle('on',a.dataset.r===r);
@@ -210,6 +287,20 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')t.scrollBy({left:t.clientWidth,behavior:'smooth'});
   if(e.key==='ArrowLeft')t.scrollBy({left:-t.clientWidth,behavior:'smooth'});
 });
+
+document.addEventListener('click',e=>{
+  const af=e.target.closest('[data-af]');if(af){afilt=af.dataset.af;const y=scrollY;route();scrollTo({top:y});return}
+  if(e.target.closest('[data-reg]')){$('#reg').classList.add('on');$('#rName').focus();return}
+  if(e.target.id==='reg'||e.target.id==='rClose'){$('#reg').classList.remove('on');$('#rMsg').textContent=''}
+});
+document.addEventListener('input',e=>{if(e.target.id==='aq'){aq=e.target.value;$('#agrid').innerHTML=agoraGrid()}});
+$('#rCat').innerHTML=ACATS.map(c=>`<option>${c}</option>`).join('');
+const regText=()=>`[아고라 등록 신청]\n강의실 이름: ${$('#rName').value}\n운영자: ${$('#rWho').value}\n분야: ${$('#rCat').value}\n한 줄 소개: ${$('#rOne').value}\n주소: ${$('#rUrl').value}\n과목: ${$('#rTags').value}\n공개 동의: ${$('#rOk').checked?'예':'아니오'}`;
+$('#rCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(regText());$('#rMsg').textContent='복사했어요. 운영자에게 보내 주세요.'}catch{$('#rMsg').textContent='복사가 안 돼요. 직접 선택해서 복사해 주세요.'}});
+$('#regForm').addEventListener('submit',e=>{e.preventDefault();if(!okUrl($('#rUrl').value)){$('#rMsg').textContent='주소는 https:// 로 시작해야 해요';return}
+  const u=`https://github.com/hwh060116-rgb/jihoon-lecture/issues/new?title=${encodeURIComponent('[아고라 등록] '+$('#rName').value)}&body=${encodeURIComponent(regText())}&labels=agora`;
+  window.open(u,'_blank','noopener');$('#rMsg').textContent='GitHub 신청 창을 열었어요. Submit을 누르면 접수돼요.'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#reg').classList.remove('on')});
 window.addEventListener('hashchange',()=>{filt='전체';route()});
 $('#siteTitle').textContent=SITE.title||'편입 강의실';document.title=SITE.title||document.title;
 $('#foot').textContent=`© ${new Date().getFullYear()} ${SITE.title||''}`;

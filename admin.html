@@ -99,6 +99,7 @@ input[type=file]::file-selector-button{background:#262626;color:#fff;border:0;bo
     <nav class="tabs">
       <button class="tab on" data-t="lec">강의 올리기</button>
       <button class="tab" data-t="diary">일기 쓰기</button>
+      <button class="tab" data-t="agora">아고라</button>
       <button class="tab" data-t="manage">목록 관리</button>
     </nav>
 
@@ -137,6 +138,26 @@ input[type=file]::file-selector-button{background:#262626;color:#fff;border:0;bo
       <div class="acts"><span class="msg" id="dMsg"></span><button type="button" class="btn ghost hidden" id="dCancel">수정 취소</button><button class="btn" id="dBtn">일기 올리기</button></div>
     </form>
 
+
+    <section class="panel hidden" data-t="agora">
+      <h2 id="aHead">아고라 강의실 등록</h2>
+      <p class="sub">신청 받은 강의실을 여기서 등록하세요. 신청은 <a href="https://github.com/hwh060116-rgb/jihoon-lecture/issues" target="_blank" rel="noopener">GitHub 신청함</a>으로 들어와요.</p>
+      <form id="aForm" style="display:grid;gap:16px">
+        <div class="two">
+          <label>강의실 이름<input type="text" id="aName" maxlength="40" required></label>
+          <label>운영자 닉네임<input type="text" id="aWho" maxlength="20" required></label>
+        </div>
+        <div class="two">
+          <label>분야<select id="aCat"><option>수능</option><option>편입</option><option>공무원</option><option>회계사</option><option>자격증</option><option>어학</option><option>기타</option></select></label>
+          <label>강의실 주소<input type="url" id="aUrl" placeholder="https://..." required></label>
+        </div>
+        <label>한 줄 소개<input type="text" id="aOne" maxlength="80"></label>
+        <label>다루는 과목 <span class="h">쉼표로 구분</span><input type="text" id="aTags" maxlength="80"></label>
+        <div class="seg"><label><input type="radio" name="aOpen" value="1" checked><span>공개</span></label><label><input type="radio" name="aOpen" value="0"><span>숨김</span></label></div>
+        <div class="acts"><span class="msg" id="aMsg"></span><button type="button" class="btn ghost hidden" id="aCancel">수정 취소</button><button class="btn" id="aBtn">등록하기</button></div>
+      </form>
+      <h3 style="font-size:16px;margin-top:8px">등록된 강의실</h3><div class="list" id="mAgora"></div>
+    </section>
     <section class="panel hidden" data-t="manage">
       <h2>목록 관리</h2>
       <p class="sub">수정하거나 지울 수 있어요. 반영까지 1~2분 걸려요.</p>
@@ -248,7 +269,7 @@ function renderManage(){
   const D=[...data.diary].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   $('#mDiary').innerHTML=D.length?D.map(d=>`<div class="li"><div class="pthumb" style="aspect-ratio:auto;padding:10px;background:#1b1b1b"><span style="font-weight:900;font-size:18px">${esc(String(d.date).slice(5).replace('-','.'))}</span></div><div><div class="t">${esc(d.title)}</div><div class="m">${esc(String(d.body).slice(0,40))}</div></div><div class="a"><button class="btn ghost sm" data-ed="${esc(d.id)}">수정</button><button class="btn del sm" data-dd="${esc(d.id)}">${armed==='d'+d.id?'정말 삭제':'삭제'}</button></div></div>`).join(''):'<p class="m" style="color:var(--mute)">일기가 없어요.</p>';
 }
-function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('#app [data-t]:not(.tab)').forEach(p=>p.classList.toggle('hidden',p.dataset.t!==t));if(t==='manage')renderManage()}
+function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('#app [data-t]:not(.tab)').forEach(p=>p.classList.toggle('hidden',p.dataset.t!==t));if(t==='manage')renderManage();if(t==='agora')renderAgora()}
 document.addEventListener('click',e=>{
   const t=e.target.closest('.tab');if(t){tab(t.dataset.t);return}
   const rf=e.target.closest('[data-rmf]');if(rf&&editLec){editLec.files=editLec.files.filter((_,i)=>i!==+rf.dataset.rmf);fileList();return}
@@ -266,10 +287,39 @@ document.addEventListener('click',e=>{
     armed=null;withData(async()=>{const arr=isL?data.lectures:data.diary,i=arr.findIndex(x=>x.id===id);if(i<0)return;const [gone]=arr.splice(i,1);await save((isL?'강의 삭제: ':'일기 삭제: ')+gone.title);say('#mMsg','지웠어요. 1~2분 뒤 사이트에 반영돼요.','ok')},'#mMsg')}
 });
 
+
+/* 아고라 */
+let editAg=null;
+const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
+function resetAg(){editAg=null;$('#aForm').reset();$('#aHead').textContent='아고라 강의실 등록';$('#aBtn').textContent='등록하기';$('#aCancel').classList.add('hidden')}
+$('#aCancel').addEventListener('click',()=>{resetAg();say('#aMsg','')});
+function renderAgora(){
+  if(!data)return;const A=data.agora||[];
+  $('#mAgora').innerHTML=A.length?A.map(a=>`<div class="li"><div class="pthumb" style="aspect-ratio:auto;padding:10px;background:#1b1b1b"><span style="font-weight:800;font-size:14px">${esc(a.category||'기타')}</span></div><div><div class="t">${esc(a.name)}${a.open===false?' <span style="color:#ff7a63;font-size:13px">숨김</span>':''}</div><div class="m">${esc(a.who||'')}${a.sample?' · 예시':''}${a.self?' · 내 강의실':''}</div></div><div class="a"><button class="btn ghost sm" data-ea="${esc(a.id)}">수정</button>${a.self?'':`<button class="btn del sm" data-da="${esc(a.id)}">${armed==='a'+a.id?'정말 삭제':'삭제'}</button>`}</div></div>`).join(''):'<p class="m" style="color:var(--mute)">등록된 강의실이 없어요.</p>';
+}
+$('#aForm').addEventListener('submit',e=>{e.preventDefault();withData(async()=>{
+  const url=$('#aUrl').value.trim();if(!okUrl(url))throw new Error('주소는 https:// 로 시작해야 해요');
+  data.agora=data.agora||[];
+  const entry={...(editAg||{}),id:editAg?.id||'a'+Date.now(),open:document.querySelector('[name=aOpen]:checked').value==='1',name:$('#aName').value.trim(),who:$('#aWho').value.trim(),category:$('#aCat').value,url,one:$('#aOne').value.trim(),tags:$('#aTags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,8)};
+  delete entry.sample;
+  const i=data.agora.findIndex(a=>a.id===entry.id);i>=0?data.agora[i]=entry:data.agora.push(entry);
+  say('#aMsg','저장 중…');await save((i>=0?'아고라 수정: ':'아고라 등록: ')+entry.name);
+  resetAg();say('#aMsg','저장했어요! 1~2분 뒤 아고라에 반영돼요.','ok');renderAgora();
+},'#aMsg')});
+document.addEventListener('click',e=>{
+  const ea=e.target.closest('[data-ea]');
+  if(ea){const a=(data.agora||[]).find(x=>x.id===ea.dataset.ea);if(!a)return;editAg=JSON.parse(JSON.stringify(a));
+    $('#aName').value=a.name||'';$('#aWho').value=a.who||'';$('#aCat').value=a.category||'기타';$('#aUrl').value=a.url||'';$('#aOne').value=a.one||'';$('#aTags').value=(a.tags||[]).join(', ');
+    document.querySelector(`[name=aOpen][value="${a.open===false?0:1}"]`).checked=true;
+    $('#aHead').textContent='아고라 강의실 수정';$('#aBtn').textContent='수정 저장';$('#aCancel').classList.remove('hidden');scrollTo({top:0});return}
+  const da=e.target.closest('[data-da]');
+  if(da){const id=da.dataset.da;if(armed!=='a'+id){armed='a'+id;renderAgora();return}
+    armed=null;withData(async()=>{const i=(data.agora||[]).findIndex(x=>x.id===id);if(i<0)return;const [g]=data.agora.splice(i,1);await save('아고라 삭제: '+g.name);say('#aMsg','삭제했어요.','ok');renderAgora()},'#aMsg')}
+});
 /* 로그인 */
 async function connect(t){
   token=t;say('#loginMsg','확인 중…');
-  try{await load();store.set('gh_token',t);$('#login').classList.add('hidden');$('#app').classList.remove('hidden');resetLec();resetDiary();renderManage()}
+  try{await load();store.set('gh_token',t);$('#login').classList.add('hidden');$('#app').classList.remove('hidden');resetLec();resetDiary();renderManage();renderAgora()}
   catch(e){token='';say('#loginMsg',e.message,'err')}
 }
 $('#loginBtn').addEventListener('click',()=>{const t=$('#token').value.trim();if(t)connect(t)});
