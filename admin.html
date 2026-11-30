@@ -118,12 +118,11 @@ input[type=file]::file-selector-button{background:#262626;color:#fff;border:0;bo
       <label>유튜브 링크 <span class="h">유튜브에 '일부 공개'로 올린 뒤 주소 붙여넣기</span><input type="url" id="lYt" placeholder="https://youtu.be/..."></label>
       <label>설명<textarea id="lDesc" maxlength="4000" placeholder="이 강의에서 다루는 내용, 선수 지식 등"></textarea></label>
       <div id="fbBox" class="hidden" style="display:grid;gap:12px;border:1px dashed #333;border-radius:14px;padding:16px">
-        <div style="font-weight:800">피드백 답변 <span class="h" style="font-weight:400;color:var(--mute);font-size:13px">신청함의 질문을 옮기고 답변을 달면 강의 아래에 공개돼요</span></div>
+        <div style="font-weight:800">멘토 피드백 게시 <span class="h" style="font-weight:400;color:var(--mute);font-size:13px">신청함에 온 멘토 피드백을 옮겨 게시해요</span></div>
         <div class="files" id="fbList"></div>
-        <div class="two"><label>유형<select id="fbT"><option>질문</option><option>풀이 검토</option><option>답안 첨삭</option><option>공부 방향</option></select></label><label>질문자 닉네임<input type="text" id="fbW" maxlength="20"></label></div>
-        <label>질문 내용<textarea id="fbQ" style="min-height:80px"></textarea></label>
-        <label>멘토 답변<textarea id="fbA" style="min-height:110px"></textarea></label>
-        <div class="acts"><button type="button" class="btn ghost sm" id="fbAdd">답변 추가 (저장은 아래 '수정 저장')</button></div>
+        <div class="two"><label>멘토<select id="fbMt"></select></label><label>유형<select id="fbT"><option>공부 방향</option><option>풀이 검토</option><option>설명 방식</option><option>시험 전략</option></select></label></div>
+        <label>피드백 내용<textarea id="fbA" style="min-height:110px"></textarea></label>
+        <div class="acts"><button type="button" class="btn ghost sm" id="fbAdd">피드백 추가 (저장은 아래 '수정 저장')</button></div>
       </div>
       <label>강의 자료 <span class="h">PDF·한글·PPT 등 여러 개 가능, 파일당 25MB 이하</span><input type="file" id="lFiles" multiple></label>
       <div class="files" id="lFileList"></div>
@@ -161,6 +160,7 @@ input[type=file]::file-selector-button{background:#262626;color:#fff;border:0;bo
         </div>
         <label>한 줄 소개<input type="text" id="aOne" maxlength="80"></label>
         <label>다루는 과목 <span class="h">쉼표로 구분</span><input type="text" id="aTags" maxlength="80"></label>
+        <label>멘토 코드 <span class="h">이 멘토에게 따로 알려줄 비밀 코드. 비우면 기존 코드 유지</span><input type="text" id="aCode" maxlength="40" autocomplete="off"></label>
         <div class="seg"><label><input type="radio" name="aOpen" value="1" checked><span>공개</span></label><label><input type="radio" name="aOpen" value="0"><span>숨김</span></label></div>
         <div class="acts"><span class="msg" id="aMsg"></span><button type="button" class="btn ghost hidden" id="aCancel">수정 취소</button><button class="btn" id="aBtn">등록하기</button></div>
       </form>
@@ -299,13 +299,14 @@ document.addEventListener('click',e=>{
 
 function fbRender(){
   const box=$('#fbBox');box.classList.toggle('hidden',!editLec);if(!editLec)return;
+  $('#fbMt').innerHTML=(data?.agora||[]).filter(a=>!a.self).map(a=>`<option>${esc(a.name)}</option>`).join('');
   const L=editLec.feedback||[];
-  $('#fbList').innerHTML=L.length?L.map((f,i)=>`<div class="fitem"><span>💬 ${esc(f.type)} · ${esc(String(f.q).slice(0,40))}</span><button type="button" class="btn del sm" data-rmfb="${i}">빼기</button></div>`).join(''):'<div style="color:var(--mute);font-size:14px">아직 답변한 피드백이 없어요.</div>';
+  $('#fbList').innerHTML=L.length?L.map((f,i)=>`<div class="fitem"><span>💬 ${esc(f.mentor||'멘토')} · ${esc(String(f.body||f.a||'').slice(0,34))}</span><button type="button" class="btn del sm" data-rmfb="${i}">빼기</button></div>`).join(''):'<div style="color:var(--mute);font-size:14px">게시된 멘토 피드백이 없어요.</div>';
 }
 $('#fbAdd').addEventListener('click',()=>{
-  if(!editLec)return;const q=$('#fbQ').value.trim(),a=$('#fbA').value.trim();if(!q||!a){say('#lMsg','질문과 답변을 모두 적어 주세요','err');return}
-  editLec.feedback=[...(editLec.feedback||[]),{type:$('#fbT').value,who:$('#fbW').value.trim()||'익명',q,a,date:today()}];
-  $('#fbQ').value='';$('#fbA').value='';$('#fbW').value='';fbRender();say('#lMsg','답변을 추가했어요. 수정 저장을 눌러야 반영돼요.','ok');
+  if(!editLec)return;const body=$('#fbA').value.trim();if(!body||!$('#fbMt').value){say('#lMsg','멘토와 내용을 확인해 주세요','err');return}
+  editLec.feedback=[...(editLec.feedback||[]),{mentor:$('#fbMt').value,type:$('#fbT').value,body,date:today()}];
+  $('#fbA').value='';fbRender();say('#lMsg','추가했어요. 수정 저장을 눌러야 반영돼요.','ok');
 });
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rmfb]');if(r&&editLec){editLec.feedback=editLec.feedback.filter((_,i)=>i!==+r.dataset.rmfb);fbRender()}});
 /* 아고라 */
@@ -315,13 +316,14 @@ function resetAg(){editAg=null;$('#aForm').reset();$('#aHead').textContent='아�
 $('#aCancel').addEventListener('click',()=>{resetAg();say('#aMsg','')});
 function renderAgora(){
   if(!data)return;const A=data.agora||[];
-  $('#mAgora').innerHTML=A.length?A.map(a=>`<div class="li"><div class="pthumb" style="aspect-ratio:auto;padding:10px;background:#1b1b1b"><span style="font-weight:800;font-size:14px">${esc(a.category||'기타')}</span></div><div><div class="t">${esc(a.name)}${a.open===false?' <span style="color:#ff7a63;font-size:13px">숨김</span>':''}</div><div class="m">${esc(a.who||'')}${a.sample?' · 예시':''}${a.self?' · 내 강의실':''}</div></div><div class="a"><button class="btn ghost sm" data-ea="${esc(a.id)}">수정</button>${a.self?'':`<button class="btn del sm" data-da="${esc(a.id)}">${armed==='a'+a.id?'정말 삭제':'삭제'}</button>`}</div></div>`).join(''):'<p class="m" style="color:var(--mute)">등록된 강의실이 없어요.</p>';
+  $('#mAgora').innerHTML=A.length?A.map(a=>`<div class="li"><div class="pthumb" style="aspect-ratio:auto;padding:10px;background:#1b1b1b"><span style="font-weight:800;font-size:14px">${esc(a.category||'기타')}</span></div><div><div class="t">${esc(a.name)}${a.open===false?' <span style="color:#ff7a63;font-size:13px">숨김</span>':''}</div><div class="m">${esc(a.who||'')}${a.sample?' · 예시':''}${a.self?' · 내 강의실':''}${a.mentorHash?' · 멘토 코드 있음':''}</div></div><div class="a"><button class="btn ghost sm" data-ea="${esc(a.id)}">수정</button>${a.self?'':`<button class="btn del sm" data-da="${esc(a.id)}">${armed==='a'+a.id?'정말 삭제':'삭제'}</button>`}</div></div>`).join(''):'<p class="m" style="color:var(--mute)">등록된 강의실이 없어요.</p>';
 }
 $('#aForm').addEventListener('submit',e=>{e.preventDefault();withData(async()=>{
   const url=$('#aUrl').value.trim();if(!okUrl(url))throw new Error('주소는 https:// 로 시작해야 해요');
   data.agora=data.agora||[];
   const entry={...(editAg||{}),id:editAg?.id||'a'+Date.now(),open:document.querySelector('[name=aOpen]:checked').value==='1',name:$('#aName').value.trim(),who:$('#aWho').value.trim(),category:$('#aCat').value,url,one:$('#aOne').value.trim(),tags:$('#aTags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,8)};
   delete entry.sample;
+  const code=$('#aCode').value.trim();if(code){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));entry.mentorHash=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
   const i=data.agora.findIndex(a=>a.id===entry.id);i>=0?data.agora[i]=entry:data.agora.push(entry);
   say('#aMsg','저장 중…');await save((i>=0?'아고라 수정: ':'아고라 등록: ')+entry.name);
   resetAg();say('#aMsg','저장했어요! 1~2분 뒤 아고라에 반영돼요.','ok');renderAgora();

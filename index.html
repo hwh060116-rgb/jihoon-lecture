@@ -125,8 +125,23 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
 .qitem{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
 .qitem .q{font-weight:700}
 .qitem .q small,.qitem .a small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-bottom:4px}
+.mav{border-radius:30%;display:inline-grid;place-items:center;font-weight:900;color:#fff;flex:none;font-size:13px}
+.mhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mhead small{margin:0!important}
+.mpick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mpick button{display:flex;align-items:center;gap:8px;border:1px solid #333;border-radius:99px;padding:5px 14px 5px 5px;color:#d4d4d4;font-weight:600;font-size:14px}
+.mpick button.on{border-color:#fff;color:#fff;background:#1c1c1c}
+.fbto{font-size:14px;color:var(--mute)}.fbto b{color:#fff}
 .qitem .a{background:#161616;border-radius:10px;padding:14px;white-space:pre-wrap;color:#e5e5e5;border-left:3px solid #fff}
 @media(max-width:900px){.fb{grid-template-columns:minmax(0,1fr)}.pass{position:static;order:-1}}
+
+.fb1{margin-top:48px;border-top:1px solid var(--line);padding-top:36px;max-width:860px}
+.fb1 h2{font-size:24px;font-weight:900}
+.fb1 .sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+.fbhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.fb1 select{background:#1b1b1b;border:1px solid #2e2e2e;border-radius:12px;padding:11px 14px;min-height:46px;color:#fff;font:inherit;font-size:16px;width:100%}
+.qq{font-size:14px;color:var(--mute)}
+.fb1 .qitem .a{border-left:3px solid #fff;background:#161616;border-radius:10px;padding:14px;white-space:pre-wrap;color:#e5e5e5}
 /* agora */
 .ahero{padding:clamp(48px,7vw,88px) 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .ahero h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.04em}
@@ -289,22 +304,27 @@ function agora(){
   <div class="agrid" id="agrid">${agoraGrid()}</div>`;
 }
 
-let fbType='질문';
+let fbType='공부 방향',fbOpen=false;
+const MENTORS=()=>AGORA.filter(a=>!a.self);
+function mAv(m,size=40){const [c1,c2]=ACOL[m.category]||ACOL['기타'];return `<span class="mav" style="width:${size}px;height:${size}px;background:linear-gradient(135deg,${c1},${c2})">${esc(String(m.name||'?').charAt(0))}</span>`}
+async function sha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function feedback(l){
-  const qa=(l.feedback||[]).filter(x=>x.a);
-  return `<section class="fb" id="fb"><div>
-    <h2>이 강의 피드백</h2><p class="sub">막힌 부분, 내 풀이 검토, 답안 첨삭… 멘토가 직접 답해줘요.</p>
-    <form class="fbform" id="fbForm" data-lec="${l.i}">
-      <div class="fbtype">${['질문','풀이 검토','답안 첨삭','공부 방향'].map(t=>`<button type="button" class="${t===fbType?'on':''}" data-fbt="${t}">${t}</button>`).join('')}</div>
-      <textarea id="fbText" required maxlength="3000" placeholder="예: 12분쯤 라그랑주 식에서 λ 부호를 왜 이렇게 잡는지 모르겠어요. 제 풀이는 이렇습니다…"></textarea>
-      <div class="row2"><input id="fbName" maxlength="20" placeholder="닉네임"><button class="cta" style="min-height:46px">피드백 요청</button></div>
-      <div class="fbmsg" id="fbMsg"></div>
+  const fb=(l.feedback||[]).filter(x=>x.a||x.body),ms=MENTORS();
+  return `<section class="fb1" id="fb">
+    <div class="fbhead"><div><h2>멘토 피드백 ${fb.length}</h2><p class="sub">아고라 인증 멘토만 이 강의에 피드백을 남길 수 있어요.</p></div>
+    <button class="ghostb" data-fbopen>${fbOpen?'닫기':'멘토로 피드백 쓰기'}</button></div>
+    <form class="fbform ${fbOpen?'':'hidden'}" id="fbForm" data-lec="${l.i}">
+      <div class="fbto">🔒 멘토 전용 · 아고라에서 받은 멘토 코드가 필요해요</div>
+      <div class="row2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <select id="fbM">${ms.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}</select>
+        <input id="fbCode" type="password" placeholder="멘토 코드" autocomplete="off">
+      </div>
+      <div class="fbtype">${['공부 방향','풀이 검토','설명 방식','시험 전략'].map(t=>`<button type="button" class="${t===fbType?'on':''}" data-fbt="${t}">${t}</button>`).join('')}</div>
+      <textarea id="fbText" required maxlength="3000" placeholder="이 강의를 보고 멘티에게 해줄 피드백을 적어 주세요."></textarea>
+      <div class="row2"><div class="fbmsg" id="fbMsg"></div><button class="cta" style="min-height:46px">피드백 보내기</button></div>
     </form>
-    <div class="qa">${qa.length?qa.map(x=>`<div class="qitem"><div class="q"><small>${esc(x.type||'질문')} · ${esc(x.who||'익명')} · ${esc(ymd(x.date))}</small>${esc(x.q)}</div><div class="a"><small>멘토 답변</small>${esc(x.a)}</div></div>`).join(''):'<p class="empty">아직 공개된 피드백이 없어요. 첫 질문을 남겨 보세요.</p>'}</div>
-  </div>
-  <aside class="pass"><span class="tag">베타 · 지금은 무료</span><div style="font-weight:800">멘토 1년 기록 이용권</div><div class="price">20,000원<span class="per">/ 1년</span></div>
-    <ul><li>멘토가 1년간 공부한 강의 전체</li><li>강의별 피드백 요청</li><li>강의 자료 전부 다운로드</li></ul>
-    <div style="font-size:13px;color:var(--mute)">결제는 정식 오픈 때 열려요. 베타 기간엔 무료로 피드백을 신청할 수 있어요.</div></aside></section>`;
+    <div class="qa">${fb.length?fb.map(x=>{const mm=AGORA.find(y=>y.name===x.mentor)||{name:x.mentor||'멘토',category:'기타'};return `<article class="qitem"><div class="mhead">${mAv(mm,40)}<div><b style="display:block">${esc(mm.name)}</b><small>${esc(mm.category)} 멘토 · ${esc(x.type||'피드백')} · ${esc(ymd(x.date))}${x.sample?' · 예시':''}</small></div></div>${x.q?`<div class="qq">멘티 질문 · ${esc(x.q)}</div>`:''}<div class="a">${esc(x.body||x.a)}</div></article>`}).join(''):'<p class="empty">아직 받은 멘토 피드백이 없어요.</p>'}</div>
+  </section>`;
 }
 function route(){
   const h=location.hash.slice(1);let r='home',html;
@@ -344,12 +364,16 @@ $('#regForm').addEventListener('submit',e=>{e.preventDefault();if(!okUrl($('#rUr
   window.open(u,'_blank','noopener');$('#rMsg').textContent='GitHub 신청 창을 열었어요. Submit을 누르면 접수돼요.'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#reg').classList.remove('on')});
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fbt]');if(b){fbType=b.dataset.fbt;document.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))}});
-document.addEventListener('submit',e=>{if(e.target.id!=='fbForm')return;e.preventDefault();
-  const l=LECS.find(x=>x.i===+e.target.dataset.lec);if(!l)return;
-  const body=`[피드백 요청]\n강의: ${l.title}\n유형: ${fbType}\n닉네임: ${$('#fbName').value||'익명'}\n\n${$('#fbText').value}`;
-  const u=`https://github.com/hwh060116-rgb/jihoon-lecture/issues/new?title=${encodeURIComponent('[피드백] '+l.title.slice(0,40))}&body=${encodeURIComponent(body)}`;
-  window.open(u,'_blank','noopener');$('#fbMsg').textContent='신청 창을 열었어요. Submit을 누르면 멘토에게 전달돼요.'});
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-fbopen]')){fbOpen=!fbOpen;const y=scrollY;route();scrollTo({top:y});return}
+  const b=e.target.closest('[data-fbt]');if(b){fbType=b.dataset.fbt;document.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='fbForm')return;e.preventDefault();
+  const l=LECS.find(x=>x.i===+e.target.dataset.lec),m=AGORA.find(x=>x.id===$('#fbM').value);if(!l||!m)return;
+  const code=$('#fbCode').value.trim();
+  if(!m.mentorHash||!code||(await sha(code))!==m.mentorHash){$('#fbMsg').style.color='#ff7a63';$('#fbMsg').textContent='멘토 코드가 맞지 않아요.';return}
+  const body=`[멘토 피드백]\n멘토: ${m.name}\n강의: ${l.title}\n유형: ${fbType}\n\n${$('#fbText').value}`;
+  window.open(`https://github.com/hwh060116-rgb/jihoon-lecture/issues/new?title=${encodeURIComponent(`[멘토 피드백] ${m.name} → ${l.title.slice(0,30)}`)}&body=${encodeURIComponent(body)}`,'_blank','noopener');
+  $('#fbMsg').style.color='#22c55e';$('#fbMsg').textContent='확인됐어요! 열린 창에서 Submit을 누르면 전달되고, 운영자 확인 후 게시돼요.'});
 window.addEventListener('hashchange',()=>{filt='전체';route()});
 $('#siteTitle').textContent=SITE.title||'편입 강의실';document.title=SITE.title||document.title;
 $('#foot').textContent=`© ${new Date().getFullYear()} ${SITE.title||''}`;
