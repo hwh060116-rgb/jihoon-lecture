@@ -183,6 +183,10 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
 .toc a.on{background:#fff;color:#0b0b0b}.toc a.on span{color:#555}
 .toc .soon{color:#555;border:1px dashed #262626}.toc .soon span{color:#444}
 @media(max-width:800px){.rwrap{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.toc a,.toc .soon{flex:none;flex-direction:column;align-items:flex-start;gap:2px}}
+.menu a{flex:none}.logo i{flex:none}.logo{flex:none}
+.me-btn{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;color:#d4d4d4}
+.me-btn:hover{background:#1f1f1f;color:#fff}
+.me-btn svg{width:20px;height:20px}
 /* agora */
 .ahero{padding:clamp(48px,7vw,88px) 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .ahero h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.04em}
@@ -237,6 +241,7 @@ a.acard:hover{border-color:#555;transform:translateY(-2px)}
     <a href="#agora" data-r="agora">아고라</a>
     <a href="#report" data-r="report">AI 리포트</a>
   </nav>
+  <a class="me-btn" href="admin.html" title="관리자 (강의·일기 등록)" aria-label="관리자 페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
 </div></header>
 <main class="wrap" id="app"></main>
 <div class="modal" id="reg"><form class="mbox" id="regForm">
