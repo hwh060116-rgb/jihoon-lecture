@@ -217,8 +217,7 @@ function home(){
   ${row('new','새로 올라온 강의',LECS.slice(0,10).map(card).join(''),'#concept')}
   ${row('concept','개념',LECS.filter(l=>l.cat==='concept').map(card).join(''),'#concept')}
   ${row('strategy','시험 공략법',LECS.filter(l=>l.cat==='strategy').map(card).join(''),'#strategy')}
-  ${row('diary','오늘의 일기',DIARY.map(dcard).join(''),'#diary')}
-  ${row('agora','아고라 · 다른 사람들의 강의실',AGORA.map(acard).join(''),'#agora')}`;
+  ${row('diary','오늘의 일기',DIARY.map(dcard).join(''),'#diary')}`;
 }
 function list(cat){
   const all=LECS.filter(l=>l.cat===cat),shown=all.filter(l=>filt==='전체'||l.subject===filt);
