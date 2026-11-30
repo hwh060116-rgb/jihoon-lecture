@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>관리자 · 지훈의 편입 강의실</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--ink:#f5f5f5;--mute:#8c8c8c;--line:#262626;--card:#141414;--field:#1b1b1b;--acc:#ff4d2e;--ok:#22c55e;--sans:"Pretendard",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);letter-spacing:-.02em;word-break:keep-all}
+h1,h2,h3{margin:0;line-height:1.2}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nav{border-bottom:1px solid #1a1a1a;position:sticky;top:0;background:rgba(11,11,11,.92);backdrop-filter:blur(12px);z-index:5}
+.nav .in{max-width:880px;margin:auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:6px;background:#fff;position:relative}
+.logo i::after{content:"";position:absolute;inset:6px 5px 6px 8px;background:#0b0b0b;clip-path:polygon(0 0,100% 50%,0 100%)}
+.logo small{font-weight:600;color:var(--mute);font-size:13px;border:1px solid #333;border-radius:99px;padding:1px 8px}
+.view{font-size:14px;color:#d4d4d4;text-decoration:none;border:1px solid #333;border-radius:99px;padding:6px 12px;white-space:nowrap}
+main{max-width:880px;margin:auto;padding:28px 16px 80px}
+.tabs{display:flex;gap:4px;background:#141414;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:24px;overflow-x:auto}
+.tab{flex:1;border:0;background:none;border-radius:99px;padding:10px 14px;min-height:44px;color:var(--mute);font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.on{background:#fff;color:#0b0b0b}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);display:grid;gap:18px}
+.panel h2{font-size:22px;font-weight:800}
+.panel p.sub{margin:-10px 0 0;color:var(--mute);font-size:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d4d4d4}
+label .h{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],input[type=url],input[type=date],input[type=password],select,textarea{width:100%;background:var(--field);border:1px solid #2e2e2e;border-radius:12px;padding:12px 14px;min-height:48px;font-size:16px}
+textarea{min-height:130px;resize:vertical}
+input[type=file]{font-size:14px;color:var(--mute)}
+input[type=file]::file-selector-button{background:#262626;color:#fff;border:0;border-radius:99px;padding:8px 14px;margin-right:10px;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border:1px solid #333;border-radius:99px;font-weight:600;color:#d4d4d4;cursor:pointer}
+.seg input:checked+span{background:#fff;color:#0b0b0b;border-color:#fff}
+.seg input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.preview{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;background:#0f0f0f;border:1px dashed #333;border-radius:14px;padding:14px}
+.pthumb{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;background:#222}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pthumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.75))}
+.pthumb b{position:absolute;left:10px;right:10px;bottom:8px;z-index:1;font-weight:900;font-size:15px;line-height:1.2;white-space:pre-line}
+.preview .pt{font-size:15px;color:#e5e5e5}
+.preview .pm{font-size:13px;color:var(--mute)}
+.files{display:grid;gap:6px}
+.fitem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#0f0f0f;border-radius:10px;padding:8px 12px;font-size:14px}
+.btn{border:0;border-radius:99px;min-height:48px;padding:10px 22px;font-weight:800;cursor:pointer;background:#fff;color:#0b0b0b}
+.btn.ghost{background:none;border:1px solid #333;color:#d4d4d4;font-weight:600}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.btn.del{background:none;border:1px solid #4a1d16;color:#ff7a63;font-weight:600}
+.btn:disabled{opacity:.5;cursor:wait}
+.acts{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.msg{font-size:14px;color:var(--mute);margin-right:auto}
+.msg.ok{color:var(--ok)}.msg.err{color:#ff7a63}
+.list{display:grid;gap:2px}
+.li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.li .pthumb b{font-size:12px}
+.li .t{font-weight:700;line-height:1.35}
+.li .m{color:var(--mute);font-size:13px}
+.li .a{display:flex;gap:6px}
+.steps{margin:0;padding-left:20px;color:#d4d4d4;display:grid;gap:8px}
+.steps b{color:#fff}
+.steps code{background:#262626;border-radius:6px;padding:1px 6px;font-size:14px}
+.note{font-size:13px;color:var(--mute);background:#0f0f0f;border-radius:12px;padding:12px 14px}
+.hidden{display:none!important}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.preview{grid-template-columns:minmax(0,1fr)}.li{grid-template-columns:90px minmax(0,1fr)}.li .a{grid-column:2}.view span{display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <div class="logo"><i></i>강의실 <small>관리자</small></div>
+  <a class="view" href="./" target="_blank" rel="noopener"><span>사이트 </span>보기 ↗</a>
+</div></header>
+
+<main>
+  <!-- 로그인 -->
+  <section class="panel" id="login">
+    <h2>관리자 연결</h2>
+    <p class="sub">처음 한 번만 하면 이 기기에서는 계속 로그인돼 있어요.</p>
+    <ol class="steps">
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>여기</b></a>를 눌러 GitHub 토큰 만들기 화면 열기</li>
+      <li>Token name: <code>강의실 관리자</code>, Expiration: <code>1 year</code></li>
+      <li>Repository access → <b>Only select repositories</b> → <code>jihoon-lecture</code></li>
+      <li>Permissions → Repository permissions → <b>Contents</b>를 <code>Read and write</code>로</li>
+      <li><b>Generate token</b> → 나온 <code>github_pat_…</code> 를 복사해서 아래에 붙여넣기</li>
+    </ol>
+    <label>토큰<input type="password" id="token" placeholder="github_pat_..." autocomplete="off"></label>
+    <div class="note">토큰은 이 기기 브라우저에만 저장돼요. 이 토큰은 jihoon-lecture 저장소만 고칠 수 있어요. 남에게 보여주지 마세요.</div>
+    <div class="acts"><span class="msg" id="loginMsg"></span><button class="btn" id="loginBtn">연결하기</button></div>
+  </section>
+
+  <!-- 관리 -->
+  <section id="app" class="hidden">
+    <nav class="tabs">
+      <button class="tab on" data-t="lec">강의 올리기</button>
+      <button class="tab" data-t="diary">일기 쓰기</button>
+      <button class="tab" data-t="manage">목록 관리</button>
+    </nav>
+
+    <form class="panel" id="lecForm" data-t="lec">
+      <h2 id="lecHead">새 강의 올리기</h2>
+      <div class="seg" id="catSeg">
+        <label><input type="radio" name="cat" value="concept" checked><span>개념</span></label>
+        <label><input type="radio" name="cat" value="strategy"><span>시험 공략법</span></label>
+      </div>
+      <label>강의 제목<input type="text" id="lTitle" maxlength="120" required placeholder="예: [수리통계] 적률생성함수(MGF) — 정의부터 분포 판별까지"></label>
+      <label>썸네일 문구 <span class="h">카드 위에 크게 들어갈 짧은 말. 줄바꿈 가능. 비우면 제목 사용</span><textarea id="lShort" maxlength="40" style="min-height:72px" placeholder="MGF 완전 정복"></textarea></label>
+      <div class="two">
+        <label>과목<select id="lSubj"><option>경제수학</option><option>수리통계</option><option>미시경제</option><option>거시경제</option><option>기타</option></select></label>
+        <label>날짜<input type="date" id="lDate" required></label>
+      </div>
+      <label>유튜브 링크 <span class="h">유튜브에 '일부 공개'로 올린 뒤 주소 붙여넣기</span><input type="url" id="lYt" placeholder="https://youtu.be/..."></label>
+      <label>설명<textarea id="lDesc" maxlength="4000" placeholder="이 강의에서 다루는 내용, 선수 지식 등"></textarea></label>
+      <label>강의 자료 <span class="h">PDF·한글·PPT 등 여러 개 가능, 파일당 25MB 이하</span><input type="file" id="lFiles" multiple></label>
+      <div class="files" id="lFileList"></div>
+      <label>썸네일 이미지 <span class="h">선택 · 없으면 유튜브 썸네일 또는 과목 색 그래픽</span><input type="file" id="lThumb" accept="image/*"></label>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#d4d4d4;margin-bottom:8px">미리보기</div>
+        <div class="preview"><div class="pthumb" id="pv"></div><div><div class="pt" id="pvT">강의 제목</div><div class="pm" id="pvM"></div></div></div>
+      </div>
+      <div class="acts"><span class="msg" id="lMsg"></span><button type="button" class="btn ghost hidden" id="lCancel">수정 취소</button><button class="btn" id="lBtn">강의 올리기</button></div>
+    </form>
+
+    <form class="panel hidden" id="dForm" data-t="diary">
+      <h2 id="dHead">오늘의 일기</h2>
+      <div class="two">
+        <label>날짜<input type="date" id="dDate" required></label>
+        <label>제목<input type="text" id="dTitle" maxlength="80" required placeholder="예: MGF 드디어 이해함"></label>
+      </div>
+      <label>내용<textarea id="dBody" maxlength="8000" required style="min-height:220px" placeholder="오늘 공부한 것, 느낀 것, 내일 할 것"></textarea></label>
+      <label>사진 <span class="h">선택 · 여러 장 가능</span><input type="file" id="dImgs" accept="image/*" multiple></label>
+      <div class="acts"><span class="msg" id="dMsg"></span><button type="button" class="btn ghost hidden" id="dCancel">수정 취소</button><button class="btn" id="dBtn">일기 올리기</button></div>
+    </form>
+
+    <section class="panel hidden" data-t="manage">
+      <h2>목록 관리</h2>
+      <p class="sub">수정하거나 지울 수 있어요. 반영까지 1~2분 걸려요.</p>
+      <h3 style="font-size:16px">강의</h3><div class="list" id="mLec"></div>
+      <h3 style="font-size:16px;margin-top:10px">일기</h3><div class="list" id="mDiary"></div>
+      <div class="acts"><span class="msg" id="mMsg"></span><button class="btn ghost sm" id="logout">이 기기에서 로그아웃</button></div>
+    </section>
+  </section>
+</main>
+
+<script>
+{
+const OWNER='hwh060116-rgb',REPO='jihoon-lecture',API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const ART={'경제수학':['#ff7a3d','#c2410c'],'수리통계':['#3b82f6','#1e3a8a'],'미시경제':['#10b981','#065f46'],'거시경제':['#a855f7','#4c1d95'],'기타':['#525252','#171717']};
+const MAXF=25*1024*1024;
+let token='',data=null,sha='',editLec=null,editDiary=null,busy=false,armed=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);return d.toISOString().slice(0,10)};
+const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:''};
+const b64s=s=>btoa(unescape(encodeURIComponent(s)));
+const unb64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const fileB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
+const safeName=f=>{const ext=(f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,6)||'bin';return `${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`};
+const store={get:k=>{try{return localStorage.getItem(k)||''}catch{return ''}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+const say=(id,t,c='')=>{const e=$(id);e.textContent=t;e.className='msg '+c};
+
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(r.status===401?'토큰이 틀렸거나 만료됐어요':r.status===403||r.status===404?'토큰 권한을 확인해 주세요 (jihoon-lecture, Contents 읽기·쓰기)':r.status===409?'다른 곳에서 동시에 수정됐어요. 다시 시도해 주세요':(j.message||'오류 '+r.status));e.status=r.status;throw e}
+  return r.json();
+}
+async function load(){
+  const j=await gh('data.js?ref=main&t='+Date.now());
+  sha=j.sha;const txt=unb64(j.content);
+  data=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1));
+  data.lectures=data.lectures||[];data.diary=data.diary||[];
+}
+async function save(msg){
+  const body='/* 이 파일은 관리자 페이지(admin.html)가 자동으로 고칩니다. */\nwindow.SITE_DATA = '+JSON.stringify(data,null,2)+';\n';
+  const r=await gh('data.js',{method:'PUT',body:JSON.stringify({message:msg,content:b64s(body),sha,branch:'main'})});
+  sha=r.content.sha;
+}
+async function upload(f,dir,label){
+  if(f.size>MAXF)throw new Error(`${f.name}: 25MB를 넘어요`);
+  const path=`${dir}/${safeName(f)}`;
+  await gh(path,{method:'PUT',body:JSON.stringify({message:`${label}: ${f.name}`,content:await fileB64(f),branch:'main'})});
+  return path;
+}
+async function withData(fn,msgId){
+  if(busy)return;busy=true;document.querySelectorAll('.btn').forEach(b=>b.disabled=true);
+  try{await load();await fn();renderManage();}
+  catch(e){say(msgId,e.message||'오류가 났어요','err')}
+  busy=false;document.querySelectorAll('.btn').forEach(b=>b.disabled=false);
+}
+
+/* 미리보기 */
+function preview(){
+  const subj=$('#lSubj').value,[a,b]=ART[subj]||ART['기타'],id=ytId($('#lYt').value),t=$('#lThumb').files[0];
+  const img=t?URL.createObjectURL(t):id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:(editLec?.thumb?editLec.thumb:'');
+  $('#pv').style.background=`linear-gradient(135deg,${a},${b})`;
+  $('#pv').innerHTML=(img?`<img src="${esc(img)}" alt="">`:'')+`<b>${esc($('#lShort').value||$('#lTitle').value||'썸네일 문구')}</b>`;
+  $('#pvT').textContent=$('#lTitle').value||'강의 제목';
+  const cat=document.querySelector('[name=cat]:checked').value;
+  $('#pvM').textContent=`${cat==='concept'?'개념':'시험 공략법'} | ${($('#lDate').value||'').replaceAll('-','.')}${id?' | 유튜브 연결됨 ✓':' | 영상 없음'}`;
+}
+function fileList(){
+  const keep=(editLec?.files||[]).map((f,i)=>`<div class="fitem"><span>📎 ${esc(f.name)} <span class="m" style="color:var(--mute)">(기존)</span></span><button type="button" class="btn del sm" data-rmf="${i}">빼기</button></div>`);
+  const add=[...$('#lFiles').files].map(f=>`<div class="fitem"><span>＋ ${esc(f.name)}</span><span style="color:var(--mute)">${(f.size/1048576).toFixed(1)}MB</span></div>`);
+  $('#lFileList').innerHTML=keep.concat(add).join('');
+}
+['#lTitle','#lShort','#lSubj','#lDate','#lYt','#lThumb'].forEach(s=>$(s).addEventListener('input',preview));
+$('#lThumb').addEventListener('change',preview);
+$('#catSeg').addEventListener('change',preview);
+$('#lFiles').addEventListener('change',fileList);
+
+function resetLec(){editLec=null;$('#lecForm').reset();$('#lDate').value=today();$('#lecHead').textContent='새 강의 올리기';$('#lBtn').textContent='강의 올리기';$('#lCancel').classList.add('hidden');fileList();preview()}
+function resetDiary(){editDiary=null;$('#dForm').reset();$('#dDate').value=today();$('#dHead').textContent='오늘의 일기';$('#dBtn').textContent='일기 올리기';$('#dCancel').classList.add('hidden')}
+$('#lCancel').addEventListener('click',()=>{resetLec();say('#lMsg','')});
+$('#dCancel').addEventListener('click',()=>{resetDiary();say('#dMsg','')});
+
+$('#lecForm').addEventListener('submit',e=>{e.preventDefault();withData(async()=>{
+  const yt=$('#lYt').value.trim();if(yt&&!ytId(yt))throw new Error('유튜브 주소를 확인해 주세요');
+  const files=[];for(const f of $('#lFiles').files){say('#lMsg',`자료 올리는 중… ${f.name}`);files.push({name:f.name,path:await upload(f,'files','자료')})}
+  let thumb=editLec?.thumb||'';const t=$('#lThumb').files[0];if(t){say('#lMsg','썸네일 올리는 중…');thumb=await upload(t,'images','썸네일')}
+  const entry={id:editLec?.id||String(Date.now()),cat:document.querySelector('[name=cat]:checked').value,subject:$('#lSubj').value,date:$('#lDate').value,short:$('#lShort').value.trim(),title:$('#lTitle').value.trim(),youtube:yt,desc:$('#lDesc').value.trim(),files:[...(editLec?.files||[]),...files]};
+  if(thumb)entry.thumb=thumb;
+  say('#lMsg','사이트에 저장 중…');
+  const i=data.lectures.findIndex(l=>l.id===entry.id);i>=0?data.lectures[i]=entry:data.lectures.unshift(entry);
+  await save((i>=0?'강의 수정: ':'강의 추가: ')+entry.title);
+  resetLec();say('#lMsg','올렸어요! 1~2분 뒤 사이트에 나타나요.','ok');
+},'#lMsg')});
+
+$('#dForm').addEventListener('submit',e=>{e.preventDefault();withData(async()=>{
+  const imgs=[];for(const f of $('#dImgs').files){say('#dMsg',`사진 올리는 중… ${f.name}`);imgs.push(await upload(f,'images','일기 사진'))}
+  const entry={id:editDiary?.id||String(Date.now()),date:$('#dDate').value,title:$('#dTitle').value.trim(),body:$('#dBody').value,images:[...(editDiary?.images||[]),...imgs]};
+  say('#dMsg','사이트에 저장 중…');
+  const i=data.diary.findIndex(d=>d.id===entry.id);i>=0?data.diary[i]=entry:data.diary.unshift(entry);
+  await save((i>=0?'일기 수정: ':'일기 추가: ')+entry.title);
+  resetDiary();say('#dMsg','올렸어요! 1~2분 뒤 사이트에 나타나요.','ok');
+},'#dMsg')});
+
+/* 목록 */
+function thumbHtml(l){const [a,b]=ART[l.subject]||ART['기타'],id=ytId(l.youtube),img=l.thumb||(id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:'');return `<div class="pthumb" style="background:linear-gradient(135deg,${a},${b})">${img?`<img src="${esc(img)}" alt="">`:''}<b>${esc(l.short||l.title)}</b></div>`}
+function renderManage(){
+  if(!data)return;
+  const L=[...data.lectures].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('#mLec').innerHTML=L.length?L.map(l=>`<div class="li">${thumbHtml(l)}<div><div class="t">${esc(l.title)}</div><div class="m">${l.cat==='concept'?'개념':'시험 공략법'} · ${esc(l.subject)} · ${esc(String(l.date).replaceAll('-','.'))}${ytId(l.youtube)?'':' · 영상 없음'}</div></div><div class="a"><button class="btn ghost sm" data-el="${esc(l.id)}">수정</button><button class="btn del sm" data-dl="${esc(l.id)}">${armed==='l'+l.id?'정말 삭제':'삭제'}</button></div></div>`).join(''):'<p class="m" style="color:var(--mute)">강의가 없어요.</p>';
+  const D=[...data.diary].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('#mDiary').innerHTML=D.length?D.map(d=>`<div class="li"><div class="pthumb" style="aspect-ratio:auto;padding:10px;background:#1b1b1b"><span style="font-weight:900;font-size:18px">${esc(String(d.date).slice(5).replace('-','.'))}</span></div><div><div class="t">${esc(d.title)}</div><div class="m">${esc(String(d.body).slice(0,40))}</div></div><div class="a"><button class="btn ghost sm" data-ed="${esc(d.id)}">수정</button><button class="btn del sm" data-dd="${esc(d.id)}">${armed==='d'+d.id?'정말 삭제':'삭제'}</button></div></div>`).join(''):'<p class="m" style="color:var(--mute)">일기가 없어요.</p>';
+}
+function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('#app [data-t]:not(.tab)').forEach(p=>p.classList.toggle('hidden',p.dataset.t!==t));if(t==='manage')renderManage()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tab');if(t){tab(t.dataset.t);return}
+  const rf=e.target.closest('[data-rmf]');if(rf&&editLec){editLec.files=editLec.files.filter((_,i)=>i!==+rf.dataset.rmf);fileList();return}
+  const el=e.target.closest('[data-el]');
+  if(el){const l=data.lectures.find(x=>x.id===el.dataset.el);if(!l)return;editLec=JSON.parse(JSON.stringify(l));tab('lec');
+    document.querySelector(`[name=cat][value=${l.cat==='strategy'?'strategy':'concept'}]`).checked=true;
+    $('#lTitle').value=l.title||'';$('#lShort').value=l.short||'';$('#lSubj').value=l.subject||'기타';$('#lDate').value=l.date||today();$('#lYt').value=l.youtube||'';$('#lDesc').value=l.desc||'';
+    $('#lecHead').textContent='강의 수정';$('#lBtn').textContent='수정 저장';$('#lCancel').classList.remove('hidden');fileList();preview();scrollTo({top:0});return}
+  const ed=e.target.closest('[data-ed]');
+  if(ed){const d=data.diary.find(x=>x.id===ed.dataset.ed);if(!d)return;editDiary=JSON.parse(JSON.stringify(d));tab('diary');
+    $('#dDate').value=d.date||today();$('#dTitle').value=d.title||'';$('#dBody').value=d.body||'';$('#dHead').textContent='일기 수정';$('#dBtn').textContent='수정 저장';$('#dCancel').classList.remove('hidden');scrollTo({top:0});return}
+  const dl=e.target.closest('[data-dl],[data-dd]');
+  if(dl){const isL=!!dl.dataset.dl,id=dl.dataset.dl||dl.dataset.dd,key=(isL?'l':'d')+id;
+    if(armed!==key){armed=key;renderManage();return}
+    armed=null;withData(async()=>{const arr=isL?data.lectures:data.diary,i=arr.findIndex(x=>x.id===id);if(i<0)return;const [gone]=arr.splice(i,1);await save((isL?'강의 삭제: ':'일기 삭제: ')+gone.title);say('#mMsg','지웠어요. 1~2분 뒤 사이트에 반영돼요.','ok')},'#mMsg')}
+});
+
+/* 로그인 */
+async function connect(t){
+  token=t;say('#loginMsg','확인 중…');
+  try{await load();store.set('gh_token',t);$('#login').classList.add('hidden');$('#app').classList.remove('hidden');resetLec();resetDiary();renderManage()}
+  catch(e){token='';say('#loginMsg',e.message,'err')}
+}
+$('#loginBtn').addEventListener('click',()=>{const t=$('#token').value.trim();if(t)connect(t)});
+$('#token').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click()});
+$('#logout').addEventListener('click',()=>{store.set('gh_token','');location.reload()});
+const saved=store.get('gh_token');if(saved)connect(saved);
+$('#lDate').value=today();$('#dDate').value=today();preview();
+}
+</script>
+</body>
+</html>

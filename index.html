@@ -122,12 +122,13 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
 <main class="wrap" id="app"></main>
 <footer><div class="wrap" id="foot"></div></footer>
 
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
-const SITE=window.SITE||{};
-const LECS=(window.LECTURES||[]).map((l,i)=>({...l,i})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-const DIARY=[...(window.DIARY||[])].map((d,i)=>({...d,i})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const D=window.SITE_DATA||{};
+const SITE=D.site||{};
+const LECS=(D.lectures||[]).map((l,i)=>({...l,i})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const DIARY=[...(D.diary||[])].map((d,i)=>({...d,i})).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const CATS={concept:'개념',strategy:'시험 공략법'};
 const SUBJ=['경제수학','수리통계','미시경제','거시경제','기타'];
 const ART={'경제수학':['#ff7a3d','#c2410c'],'수리통계':['#3b82f6','#1e3a8a'],'미시경제':['#10b981','#065f46'],'거시경제':['#a855f7','#4c1d95'],'기타':['#525252','#171717']};
