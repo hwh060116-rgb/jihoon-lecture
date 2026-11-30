@@ -187,6 +187,62 @@ footer{border-top:1px solid #1a1a1a;color:#5c5c5c;font-size:13px;padding:36px 0;
 .me-btn{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #333;display:grid;place-items:center;color:#d4d4d4}
 .me-btn:hover{background:#1f1f1f;color:#fff}
 .me-btn svg{width:20px;height:20px}
+
+/* review */
+.subtabs{display:inline-flex;gap:4px;background:#141414;border:1px solid var(--line);border-radius:99px;padding:4px;margin:24px 0 22px}
+.subtabs button{border-radius:99px;padding:9px 18px;min-height:40px;color:var(--mute);font-weight:700;font-size:15px}
+.subtabs button.on{background:#fff;color:#0b0b0b}
+.rvwrap{display:grid;gap:20px;max-width:1100px}
+.rvwrap .rcard{margin-top:0}
+.rvh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sub2{color:var(--mute);font-size:14px;margin:6px 0 0}
+.note2{color:#5c5c5c;font-size:12px;margin:0}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#bdbdbd}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.lg i.dash{background:repeating-linear-gradient(90deg,#8c8c8c 0 4px,transparent 4px 7px)}
+.lg i.dotm{width:10px;height:10px;border-radius:50%;background:#3b82f6}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:var(--sans)}
+.tip{position:absolute;display:none;gap:3px;background:#0b0b0bee;border:1px solid #333;border-radius:10px;padding:8px 10px;font-size:12px;pointer-events:none;min-width:130px;color:#e5e5e5}
+.tip span{display:flex;align-items:center;gap:6px;color:#bdbdbd}.tip i{width:8px;height:8px;border-radius:50%}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.dcard2{background:#0f0f0f;border:1px solid #262626;border-radius:14px;padding:16px;display:grid;gap:10px}
+.dtop{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.sdot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.dbadge{margin-left:auto;background:#3b82f622;color:#93b4ff;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px;white-space:nowrap}
+.dbadge.late{background:#ff4d2e22;color:#ff8a73}
+.dtt{font-weight:800;line-height:1.35}
+.ret{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.rbar{height:8px;background:#222;border-radius:99px;overflow:hidden}.rbar i{display:block;height:100%;background:#3b82f6;border-radius:99px}
+.dact{display:flex;gap:8px;justify-content:flex-end}
+.sm2{min-height:38px!important;padding:6px 14px!important;font-size:14px!important;display:inline-flex;align-items:center}
+.tline{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px}
+.tday{background:#0f0f0f;border:1px solid #1f1f1f;border-radius:12px;padding:10px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.tday.now{border-color:#3b82f6}
+.th{display:flex;justify-content:space-between;align-items:baseline}.th b{font-size:15px}.th span{font-size:12px;color:var(--mute)}
+.tday.now .th span{color:#93b4ff;font-weight:700}
+.tchip{display:grid;grid-template-columns:6px minmax(0,1fr);gap:2px 7px;align-items:center;background:#181818;border-radius:8px;padding:6px 8px;font-size:12px}
+.tchip i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.tchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e5e5e5}
+.tchip em{grid-column:2;font-style:normal;color:var(--mute);font-size:11px}
+.tnone{color:#333;text-align:center;margin-top:auto;margin-bottom:auto}
+.prows{display:grid}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.pt{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 10px;align-items:center}
+.pt a{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt small{grid-column:2;color:var(--mute);font-size:12px}
+.steps{display:flex;gap:6px}
+.st{width:52px;display:grid;justify-items:center;gap:2px;padding:4px 0;border-radius:10px}
+.st b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid #333;color:#8c8c8c}
+.st span{font-size:11px;color:#5c5c5c}
+.st.done b{background:#fff;color:#0b0b0b;border-color:#fff}
+.st.today b{border-color:#3b82f6;color:#fff;background:#3b82f633}
+.st.late b{border-color:#ff4d2e;color:#ff8a73}
+.st:hover b{border-color:#fff}
+.lg i.st-done,.lg i.st-today,.lg i.st-late,.lg i.st-soon{width:12px;height:12px;border-radius:50%;border:1.5px solid #333}
+.lg i.st-done{background:#fff;border-color:#fff}.lg i.st-today{border-color:#3b82f6;background:#3b82f633}.lg i.st-late{border-color:#ff4d2e}
+@media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr)}.steps{justify-content:space-between}.st{width:auto;flex:1}.fig{min-height:240px}}
 /* agora */
 .ahero{padding:clamp(48px,7vw,88px) 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .ahero h1{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.04em}
@@ -392,9 +448,9 @@ let rpSel=null,dySel=null;
 const DAY=864e5;
 function wkStart(d){const t=new Date(String(d).slice(0,10)+'T00:00:00');const g=(t.getDay()+6)%7;return new Date(t-g*DAY)}
 const md=t=>`${t.getMonth()+1}.${String(t.getDate()).padStart(2,'0')}`;
-function report(){
+function weekly(){
   const R=[...(D.reports||[])].filter(x=>x.date).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  const head=`<section class="phead"><h1>AI 리포트</h1><p>매주 AI가 내 강의·일기·멘토 피드백을 모아 학습 리포트를 발간해요.</p></section>`;
+  const head='';
   if(!R.length)return head+`<div class="rcard"><p class="empty">첫 리포트는 이번 주 일요일 밤에 나와요.</p></div>`;
   const s0=wkStart(D.site?.startDate||R[0].date);
   const num=r=>+r.n||Math.floor((wkStart(r.date)-s0)/(7*DAY))+1;
@@ -415,6 +471,95 @@ function report(){
   ${r.plan?.length?`<div class="rsec"><h3>다음 주 추천 계획</h3><ul>${li(r.plan)}</ul></div>`:''}
   </article></div>`;
 }
+
+/* ===== 망각곡선 복습 ===== */
+const RV_DAYS=[1,3,7,14,30];
+const RV_FLOOR=[0.2,0.4,0.55,0.66,0.76,0.86],RV_S=[0.6,1.6,3.5,7,16,45];
+const SUBC={'경제수학':'#ff7a3d','수리통계':'#3b82f6','미시경제':'#10b981','거시경제':'#a855f7','기타':'#8c8c8c'};
+let rpTab='review';
+const rvStore={get(){try{return JSON.parse(localStorage.getItem('rv')||'{}')}catch{return {}}},set(v){try{localStorage.setItem('rv',JSON.stringify(v))}catch{}}};
+const dOnly=d=>{const t=new Date(String(d).slice(0,10)+'T00:00:00');return isNaN(t)?null:t};
+const todayD=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const addD=(t,n)=>new Date(+t+n*864e5);
+const diffD=(a,b)=>Math.round((a-b)/864e5);
+const fmtMD=t=>`${t.getMonth()+1}/${t.getDate()}`;
+const W7=['일','월','화','수','목','금','토'];
+function rvRet(t,k){return RV_FLOOR[k]+(1-RV_FLOOR[k])*Math.exp(-t/RV_S[k])}
+function rvPlan(){
+  const done=rvStore.get(),T=todayD();
+  return LECS.filter(l=>dOnly(l.date)).map(l=>{
+    const st=dOnly(l.date),dn=done[l.id||('i'+l.i)]||[];
+    const stages=RV_DAYS.map((d,k)=>{const due=addD(st,d);const ok=!!dn[k];return {k,d,due,ok,state:ok?'done':diffD(due,T)<0?'late':diffD(due,T)===0?'today':'soon'}});
+    const doneN=stages.filter(x=>x.ok).length;
+    const lastT=doneN?dOnly(dn[doneN-1])||stages[doneN-1].due:st;
+    const ret=rvRet(Math.max(0,diffD(T,lastT)),doneN);
+    const next=stages.find(x=>!x.ok);
+    return {l,key:l.id||('i'+l.i),st,stages,doneN,ret,next};
+  }).sort((a,b)=>(a.next?+a.next.due:9e15)-(b.next?+b.next.due:9e15));
+}
+function curveSvgHtml(){return `<div class="fig fc"><svg id="fc" role="img" aria-label="망각곡선: 복습하지 않으면 하루 만에 약 35%만 남고, 1·3·7·14·30일에 복습하면 기억이 점점 오래 유지돼요"></svg><div class="tip" id="fcTip"></div></div>`}
+let fcRO=null;
+function drawCurve(){
+  const s=document.getElementById('fc');if(!s)return;
+  if(fcRO)fcRO.disconnect();
+  const draw=()=>{
+    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+    const sm=W<520,m={l:sm?34:44,r:sm?12:20,t:18,b:30},X=d=>m.l+d/31*(W-m.l-m.r),Y=v=>m.t+(1-v)*(H-m.t-m.b);
+    const no=[],yes=[];
+    for(let i=0;i<=310;i++){const t=i/10;no.push([t,rvRet(t,0)]);let k=0;while(k<RV_DAYS.length&&t>=RV_DAYS[k])k++;yes.push([t,rvRet(t-(k?RV_DAYS[k-1]:0),k)])}
+    const path=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+    const grid=[0,.25,.5,.75,1].map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff12"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="#8c8c8c" font-size="11">${v*100}%</text>`).join('');
+    const xt=(sm?[1,7,14,30]:[0,...RV_DAYS]).map(d=>`<text x="${X(d)}" y="${H-8}" text-anchor="middle" fill="#8c8c8c" font-size="11">${d===0?'학습':d+'일'}</text>`).join('');
+    const marks=RV_DAYS.map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${m.t}" y2="${H-m.b}" stroke="#3b82f633" stroke-dasharray="3 4"/><circle cx="${X(d)}" cy="${Y(1)}" r="5" fill="#3b82f6" stroke="#141414" stroke-width="2"/>`).join('');
+    const lastNo=no[no.length-1],lastYes=yes[yes.length-1];
+    s.innerHTML=`${grid}${marks}${xt}
+      <path d="${path(no)}" fill="none" stroke="#8c8c8c" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="${path(yes)}" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round"/>
+      ${sm?'':`<text x="${X(31)}" y="${Y(lastYes[1])-10}" text-anchor="end" fill="#e5e5e5" font-size="12">복습함 ${Math.round(lastYes[1]*100)}%</text>
+      <text x="${X(31)}" y="${Y(lastNo[1])+18}" text-anchor="end" fill="#8c8c8c" font-size="12">복습 안 함 ${Math.round(lastNo[1]*100)}%</text>`}
+      <line id="fcX" y1="${m.t}" y2="${H-m.b}" stroke="#ffffff55" visibility="hidden"/>
+      <circle id="fcA" r="4" fill="#3b82f6" stroke="#141414" stroke-width="2" visibility="hidden"/><circle id="fcB" r="4" fill="#8c8c8c" stroke="#141414" stroke-width="2" visibility="hidden"/>
+      <rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="fcHit"/>`;
+    const tip=document.getElementById('fcTip'),hit=document.getElementById('fcHit');
+    const move=e=>{const r=s.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const t=Math.max(0,Math.min(31,(px-m.l)/(W-m.l-m.r)*31));const i=Math.round(t*10);const a=yes[Math.min(i,310)],b=no[Math.min(i,310)];
+      for(const [id,p] of [['fcA',a],['fcB',b]]){const c=document.getElementById(id);c.setAttribute('cx',X(p[0]));c.setAttribute('cy',Y(p[1]));c.setAttribute('visibility','visible')}
+      const x=document.getElementById('fcX');x.setAttribute('x1',X(t));x.setAttribute('x2',X(t));x.setAttribute('visibility','visible');
+      tip.innerHTML=`<b>학습 후 ${t.toFixed(1)}일</b><span><i style="background:#3b82f6"></i>복습함 ${Math.round(a[1]*100)}%</span><span><i style="background:#8c8c8c"></i>복습 안 함 ${Math.round(b[1]*100)}%</span>`;
+      tip.style.display='grid';const tx=Math.min(X(t)+12,W-150);tip.style.left=tx+'px';tip.style.top=(m.t+4)+'px'};
+    const out=()=>{tip.style.display='none';['fcA','fcB','fcX'].forEach(id=>document.getElementById(id)?.setAttribute('visibility','hidden'))};
+    hit.addEventListener('mousemove',move);hit.addEventListener('touchmove',move,{passive:true});hit.addEventListener('mouseleave',out);hit.addEventListener('touchend',out);
+  };
+  fcRO=new ResizeObserver(draw);fcRO.observe(s);
+}
+function stageLbl(st){return `${st.d}일차 복습`}
+function review(){
+  const P=rvPlan(),T=todayD();
+  if(!P.length)return `<div class="rcard"><p class="empty">강의를 올리면 복습 일정이 자동으로 생겨요.</p></div>`;
+  const due=P.filter(p=>p.next&&diffD(p.next.due,T)<=0),late=due.filter(p=>diffD(p.next.due,T)<0).length;
+  const week=P.reduce((n,p)=>n+p.stages.filter(x=>!x.ok&&diffD(x.due,T)>0&&diffD(x.due,T)<=7).length,0);
+  const avg=Math.round(P.reduce((a,p)=>a+p.ret,0)/P.length*100);
+  const days=[...Array(14)].map((_,i)=>addD(T,i));
+  const tl=days.map(d=>{const L=[];for(const p of P)for(const x of p.stages)if(!x.ok&&+x.due===+d)L.push({p,x});
+    return `<div class="tday ${+d===+T?'now':''}"><div class="th"><b>${fmtMD(d)}</b><span>${+d===+T?'오늘':W7[d.getDay()]}</span></div>${L.map(({p,x})=>`<a href="#lec-${p.l.i}" class="tchip" style="--c:${SUBC[p.l.subject]||'#8c8c8c'}"><i></i><span>${esc(p.l.short?String(p.l.short).replace(/\n/g,' '):p.l.title)}</span><em>${x.d}일차</em></a>`).join('')||'<div class="tnone">·</div>'}</div>`}).join('');
+  const card=p=>{const x=p.next,lt=diffD(x.due,T)<0;return `<div class="dcard2"><div class="dtop"><span class="sdot" style="background:${SUBC[p.l.subject]||'#8c8c8c'}"></span><span class="dsub">${esc(p.l.subject||'')}</span><span class="dbadge ${lt?'late':''}">${lt?`${-diffD(x.due,T)}일 밀림`:'오늘'} · ${stageLbl(x)}</span></div>
+    <a class="dtt" href="#lec-${p.l.i}">${esc(p.l.title)}</a>
+    <div class="ret"><div class="rbar"><i style="width:${Math.round(p.ret*100)}%"></i></div><span>기억 유지 약 ${Math.round(p.ret*100)}%</span></div>
+    <div class="dact"><a class="ghostb sm2" href="#lec-${p.l.i}">강의 다시 보기</a><button class="cta sm2" data-rvdone="${esc(p.key)}" data-k="${x.k}">복습 완료</button></div></div>`};
+  const rows=P.map(p=>`<div class="prow"><div class="pt"><span class="sdot" style="background:${SUBC[p.l.subject]||'#8c8c8c'}"></span><a href="#lec-${p.l.i}">${esc(p.l.title)}</a><small>${fmtMD(p.st)} 학습 · 기억 ${Math.round(p.ret*100)}%</small></div>
+    <div class="steps">${p.stages.map(x=>`<button class="st ${x.state}" data-rvdone="${esc(p.key)}" data-k="${x.k}" title="${x.d}일차 · ${fmtMD(x.due)}${x.ok?' 완료 (누르면 취소)':''}"><b>${x.ok?'✓':x.d}</b><span>${fmtMD(x.due)}</span></button>`).join('')}</div></div>`).join('');
+  return `<div class="rvwrap">
+  <div class="stats"><div class="stat"><b>${due.length}</b><span>오늘 복습할 강의</span></div><div class="stat"><b>${late}</b><span>밀린 복습</span></div><div class="stat"><b>${week}</b><span>7일 안에 예정</span></div><div class="stat"><b>${avg}%</b><span>평균 기억 유지 (추정)</span></div></div>
+  <section class="rcard" style="margin-top:0"><div class="rvh"><div><h2 style="font-size:22px">망각곡선</h2><p class="sub2">복습 안 하면 하루 만에 약 1/3만 남아요. 1·3·7·14·30일에 복습하면 곡선이 점점 완만해져요.</p></div><div class="lg"><span><i style="background:#3b82f6"></i>복습함</span><span><i class="dash"></i>복습 안 함</span><span><i class="dotm"></i>복습 시점</span></div></div>${curveSvgHtml()}<p class="note2">에빙하우스 망각곡선을 단순화한 모델이에요. 실제 기억은 사람·과목마다 달라요.</p></section>
+  <section class="rcard"><div class="rvh"><h2 style="font-size:22px">오늘 할 복습</h2><span class="sub2">${fmtMD(T)} (${W7[T.getDay()]})</span></div>${due.length?`<div class="dgrid">${due.map(card).join('')}</div>`:'<p class="empty">오늘은 복습할 강의가 없어요. 🎉</p>'}</section>
+  <section class="rcard"><div class="rvh"><h2 style="font-size:22px">앞으로 2주 복습 일정</h2></div><div class="tline">${tl}</div></section>
+  <section class="rcard"><div class="rvh"><div><h2 style="font-size:22px">강의별 복습 진행</h2><p class="sub2">동그라미를 누르면 완료 체크돼요. 체크는 이 기기에 저장돼요.</p></div><div class="lg"><span><i class="st-done"></i>완료</span><span><i class="st-today"></i>오늘</span><span><i class="st-late"></i>밀림</span><span><i class="st-soon"></i>예정</span></div></div><div class="prows">${rows}</div></section>
+  </div>`;
+}
+function report(){
+  return `<section class="phead"><h1>AI 리포트</h1><p>올린 강의로 복습 일정을 짜고, 매주 학습 리포트를 발간해요.</p></section>
+  <div class="subtabs"><button class="${rpTab==='review'?'on':''}" data-rptab="review">망각곡선 복습</button><button class="${rpTab==='weekly'?'on':''}" data-rptab="weekly">주간 리포트</button></div>
+  ${rpTab==='review'?review():weekly()}`;
+}
 function route(){
   const h=location.hash.slice(1);let r='home',html;
   if(h.startsWith('lec-')){html=detail(+h.slice(4));const l=LECS.find(x=>x.i===+h.slice(4));r=l?l.cat:'concept'}
@@ -424,6 +569,8 @@ function route(){
   else if(h==='report'){r='report';html=report()}
   else html=home();
   $('#app').innerHTML=html;
+  if(fcRO){fcRO.disconnect();fcRO=null}
+  drawCurve();
   for(const a of document.querySelectorAll('#menu a'))a.classList.toggle('on',a.dataset.r===r);
   scrollTo({top:0});
 }
@@ -456,6 +603,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#reg').classList.
 
 document.addEventListener('click',e=>{
   const rp=e.target.closest('[data-rp]');if(rp){e.preventDefault();rpSel=rp.dataset.rp;route();return}
+  const rt=e.target.closest('[data-rptab]');if(rt){rpTab=rt.dataset.rptab;route();return}
+  const rd=e.target.closest('[data-rvdone]');if(rd){const v=rvStore.get(),k=+rd.dataset.k,a=v[rd.dataset.rvdone]||[];if(a[k]){a.length=k}else{const n=new Date();for(let j=0;j<=k;j++)if(!a[j])a[j]=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}v[rd.dataset.rvdone]=a;rvStore.set(v);const y=scrollY;route();scrollTo({top:y});return}
   const dy=e.target.closest('[data-dy]');if(dy){e.preventDefault();dySel=dy.dataset.dy;route();return}
   if(e.target.closest('[data-fbopen]')){fbOpen=!fbOpen;const y=scrollY;route();scrollTo({top:y});return}
   const b=e.target.closest('[data-fbt]');if(b){fbType=b.dataset.fbt;document.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))}});
