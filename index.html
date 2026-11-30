@@ -323,11 +323,17 @@ function detail(i){
   ${rel.length?row('rel',`${CATS[l.cat]} 다른 강의`,rel.map(card).join(''),'#'+l.cat):''}`;
 }
 function diary(){
-  return `<section class="phead"><h1>오늘의 일기</h1><p>편입 준비하면서 매일 남기는 기록.</p></section><div style="margin-top:30px">${DIARY.length?DIARY.map(d=>{const p=String(d.date||'').split('-');return `<article class="entry"><div class="d">${esc(p[1]||'')}.${esc(p[2]||'')}<small>${esc(p[0]||'')}</small></div><div><h2>${esc(d.title)}</h2><div class="body">${esc(d.body)}</div>${(d.images||[]).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div></article>`}).join(''):'<p class="empty">아직 일기가 없어요.</p>'}</div>`;
+  const head=`<section class="phead"><h1>오늘의 일기</h1><p>편입 준비하면서 매일 남기는 기록.</p></section>`;
+  if(!DIARY.length)return head+'<p class="empty" style="margin-top:30px">아직 일기가 없어요.</p>';
+  const DY=864e5,ws=d=>{const t=new Date(String(d).slice(0,10)+'T00:00:00');return new Date(t-((t.getDay()+6)%7)*DY)},mdd=t=>`${t.getMonth()+1}.${String(t.getDate()).padStart(2,'0')}`;
+  const s0=ws(D.site?.startDate||DIARY[DIARY.length-1].date),wn=d=>Math.max(1,Math.floor((ws(d)-s0)/(7*DY))+1);
+  const curN=Math.max(wn(new Date().toISOString()),...DIARY.map(d=>wn(d.date)));
+  const sel=dySel&&+dySel<=curN?+dySel:curN;
+  const items=DIARY.filter(d=>wn(d.date)===sel);
+  const toc=[];for(let n=1;n<=curN;n++){const st=new Date(+s0+(n-1)*7*DY),c=DIARY.filter(d=>wn(d.date)===n).length;
+    toc.push(`<a href="#diary" data-dy="${n}" class="${n===sel?'on':''}"><b>${n}주차</b><span>${mdd(st)} ~ ${mdd(new Date(+st+6*DY))} · ${c}개</span></a>`)}
+  return head+`<div class="rwrap"><nav class="toc">${toc.join('')}</nav><div>${items.length?items.map(d=>{const p=String(d.date||'').split('-');return `<article class="entry" style="border-top:0;border-bottom:1px solid var(--line);padding-top:0;padding-bottom:30px;margin-bottom:30px"><div class="d">${esc(p[1]||'')}.${esc(p[2]||'')}<small>${esc(p[0]||'')}</small></div><div><h2>${esc(d.title)}</h2><div class="body">${esc(d.body)}</div>${(d.images||[]).map(x=>`<img src="${esc(x)}" alt="" loading="lazy">`).join('')}</div></article>`}).join(''):'<p class="empty">이 주에는 쓴 일기가 없어요.</p>'}</div></div>`;
 }
-
-
-const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
 function acard(a){
   const [c1,c2]=ACOL[a.category]||ACOL['기타'],url=okUrl(a.url)?a.url:'';
   const inner=`<div class="acover" style="background:linear-gradient(135deg,${c1},${c2})"><span class="cat">${esc(a.category||'기타')}</span><div class="av">${esc(String(a.name||'?').trim().charAt(0))}</div></div>
@@ -378,7 +384,7 @@ function aiBlock(l){
   <div class="sum">${esc(a.summary)}</div>
   <div class="aigrid"><div class="aibox"><h4>핵심 포인트</h4><ul>${li(a.points)}</ul></div><div class="aibox"><h4>보완하면 좋을 점</h4><ul>${li(a.gaps)}</ul></div><div class="aibox"><h4>예상 시험 질문</h4><ul>${li(a.questions)}</ul></div></div></div>`;
 }
-let rpSel=null;
+let rpSel=null,dySel=null;
 const DAY=864e5;
 function wkStart(d){const t=new Date(String(d).slice(0,10)+'T00:00:00');const g=(t.getDay()+6)%7;return new Date(t-g*DAY)}
 const md=t=>`${t.getMonth()+1}.${String(t.getDate()).padStart(2,'0')}`;
@@ -446,6 +452,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#reg').classList.
 
 document.addEventListener('click',e=>{
   const rp=e.target.closest('[data-rp]');if(rp){e.preventDefault();rpSel=rp.dataset.rp;route();return}
+  const dy=e.target.closest('[data-dy]');if(dy){e.preventDefault();dySel=dy.dataset.dy;route();return}
   if(e.target.closest('[data-fbopen]')){fbOpen=!fbOpen;const y=scrollY;route();scrollTo({top:y});return}
   const b=e.target.closest('[data-fbt]');if(b){fbType=b.dataset.fbt;document.querySelectorAll('[data-fbt]').forEach(x=>x.classList.toggle('on',x===b))}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='fbForm')return;e.preventDefault();
