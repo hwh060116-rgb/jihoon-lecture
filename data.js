@@ -8,6 +8,19 @@ window.SITE_DATA = {
   },
   "lectures": [
     {
+      "id": "1796183787018",
+      "cat": "concept",
+      "subject": "기타",
+      "date": "2026-12-02",
+      "short": "Srat from the B, 도약.",
+      "title": "Srat from the B, Bottom.",
+      "youtube": "https://youtube.com/shorts/AQOaOXPI9Ds?si=kD2-728SKFbLWOTE",
+      "desc": "",
+      "files": [],
+      "feedback": [],
+      "notes": ""
+    },
+    {
       "id": "1764400000000",
       "cat": "concept",
       "subject": "경제수학",
