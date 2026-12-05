@@ -67,17 +67,6 @@ window.SITE_DATA = {
       "youtube": "",
       "desc": "",
       "files": []
-    },
-    {
-      "id": "1764400000005",
-      "cat": "strategy",
-      "subject": "경제수학",
-      "date": "2026-11-27",
-      "short": "경제수학\n시간 배분법",
-      "title": "경제수학 시험장에서 버릴 문제 고르는 법",
-      "youtube": "",
-      "desc": "",
-      "files": []
     }
   ],
   "diary": [
