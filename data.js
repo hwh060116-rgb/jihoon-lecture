@@ -45,17 +45,6 @@ window.SITE_DATA = {
       "files": [],
       "feedback": [],
       "notes": ""
-    },
-    {
-      "id": "1764400000003",
-      "cat": "concept",
-      "subject": "거시경제",
-      "date": "2026-11-24",
-      "short": "IS-LM 30분 정리",
-      "title": "[거시경제] IS-LM 모형 30분 정리",
-      "youtube": "",
-      "desc": "",
-      "files": []
     }
   ],
   "diary": [
