@@ -8,6 +8,19 @@ window.SITE_DATA = {
   },
   "lectures": [
     {
+      "id": "1796481586006",
+      "cat": "concept",
+      "subject": "경제수학",
+      "date": "2026-12-05",
+      "short": "제약최적화",
+      "title": "[경제수학]-제약최적화",
+      "youtube": "https://www.youtube.com/watch?v=YG9yxq9xXkg",
+      "desc": "",
+      "files": [],
+      "feedback": [],
+      "notes": ""
+    },
+    {
       "id": "1796480528520",
       "cat": "concept",
       "subject": "수리통계",
