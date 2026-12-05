@@ -47,17 +47,6 @@ window.SITE_DATA = {
       "notes": ""
     },
     {
-      "id": "1764400000001",
-      "cat": "concept",
-      "subject": "수리통계",
-      "date": "2026-11-28",
-      "short": "MGF 완전 정복",
-      "title": "[수리통계] 적률생성함수(MGF) — 정의부터 분포 판별까지",
-      "youtube": "",
-      "desc": "MGF로 평균·분산 구하기, 독립 합의 분포 판별.",
-      "files": []
-    },
-    {
       "id": "1764400000002",
       "cat": "concept",
       "subject": "미시경제",
