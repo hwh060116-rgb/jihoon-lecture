@@ -8,6 +8,19 @@ window.SITE_DATA = {
   },
   "lectures": [
     {
+      "id": "1796480528520",
+      "cat": "concept",
+      "subject": "수리통계",
+      "date": "2026-12-05",
+      "short": "단순회귀 공략법",
+      "title": "[통계학]-단순회귀 공략법",
+      "youtube": "https://www.youtube.com/watch?v=JzkdAlgUO_k",
+      "desc": "",
+      "files": [],
+      "feedback": [],
+      "notes": ""
+    },
+    {
       "id": "1796183787018",
       "cat": "concept",
       "subject": "기타",
