@@ -47,17 +47,6 @@ window.SITE_DATA = {
       "notes": ""
     },
     {
-      "id": "1764400000002",
-      "cat": "concept",
-      "subject": "미시경제",
-      "date": "2026-11-26",
-      "short": "슬러츠키 방정식",
-      "title": "[미시경제] 대체효과와 소득효과, 슬러츠키 방정식으로 쪼개기",
-      "youtube": "",
-      "desc": "",
-      "files": []
-    },
-    {
       "id": "1764400000003",
       "cat": "concept",
       "subject": "거시경제",
