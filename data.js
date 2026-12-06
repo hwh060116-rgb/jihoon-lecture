@@ -8,6 +8,19 @@ window.SITE_DATA = {
   },
   "lectures": [
     {
+      "id": "1796545213689",
+      "cat": "concept",
+      "subject": "경제수학",
+      "date": "2026-12-06",
+      "short": "",
+      "title": "샌즈 릴스 도입 및 가이드 탭 만들었어요!",
+      "youtube": "https://www.youtube.com/watch?v=U1A6YcdYEws",
+      "desc": "",
+      "files": [],
+      "feedback": [],
+      "notes": ""
+    },
+    {
       "id": "1796481586006",
       "cat": "concept",
       "subject": "경제수학",
