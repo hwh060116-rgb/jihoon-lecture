@@ -8,6 +8,19 @@ window.SITE_DATA = {
   },
   "lectures": [
     {
+      "id": "1797072429146",
+      "cat": "concept",
+      "subject": "경제수학",
+      "date": "2026-12-11",
+      "short": "경제수학-경제학응용",
+      "title": "경제수학-경제학응용",
+      "youtube": "",
+      "desc": "",
+      "files": [],
+      "feedback": [],
+      "notes": ""
+    },
+    {
       "id": "1796545213689",
       "cat": "concept",
       "subject": "경제수학",
